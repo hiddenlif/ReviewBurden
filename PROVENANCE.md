@@ -27,7 +27,7 @@ When redistributing the software or substantial portions of it, retain the MIT c
 
 An example credit for an adaptation follows.
 
-> Adapted from [ReviewBurden](https://github.com/hiddenlif/ReviewBurden) by ReviewBurden contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed the fictional journal names.
+> Adapted from [ReviewBurden](https://github.com/hiddenlif/ReviewBurden) by ReviewBurden contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The fictional journal names have been changed.
 
 External models, publications, tokenizers, dependencies and private files are outside this grant.
 

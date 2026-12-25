@@ -143,7 +143,7 @@ def render(path):
         "journal cannot pass those pairs. The [matched policy changes](RELATED_WORK.md#a-competing-explanation-to-test) "
         "also show that the irrelevant rule can move decisions.", "",
         "The longer prompts introduce names and extra instructions together. A weak baseline "
-        "limits what we can attribute to the second journal. These are related synthetic "
+        "makes it harder to isolate the effect of the second journal. These are related synthetic "
         "examples with a provisional key. Two token scores cannot establish what a reader "
         "would write in an actual review.", ""])
     return "\n".join(lines)

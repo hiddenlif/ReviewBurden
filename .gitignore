@@ -66,3 +66,15 @@
 !/TRANSFER_PLAN.md
 !/data/transfer.csv
 !/TRANSFER_RESULTS.md
+!/assets/
+/assets/*
+!/graphics.json
+!/index.html
+!/assets/banner.svg
+!/assets/social.svg
+!/assets/social.png
+!/assets/bars-light.svg
+!/assets/bars-dark.svg
+!/assets/strip-light.svg
+!/assets/strip-dark.svg
+!/test_presentation.py

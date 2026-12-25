@@ -1,0 +1,28 @@
+{
+  "title": "ReviewBurden",
+  "series": "Research note   /   AI evaluation",
+  "summary": "When does a valid criticism require more work?",
+  "motif": "paper",
+  "strip": {
+    "caption": "Held-out study   /   Qwen 3B   /   17 decisions",
+    "matches": 16,
+    "total": 17,
+    "match_label": "optional cases correct",
+    "miss_label": "required case missed"
+  },
+  "bars": {
+    "caption": "Change from no to yes   /   Qwen 7B   /   Original order",
+    "rows": [
+      [
+        "Applicable policy",
+        97,
+        192
+      ],
+      [
+        "Other journal’s policy",
+        29,
+        192
+      ]
+    ]
+  }
+}

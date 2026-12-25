@@ -1,16 +1,25 @@
 # ReviewBurden
 
-**Can a reviewer be right about a problem and still demand unnecessary work?**
+![ReviewBurden. When does a valid criticism require more work?](assets/banner.svg)
 
-ReviewBurden is a small synthetic study of how AI readers judge peer-review comments. It separates three decisions. Is the observation correct? Does the reviewer insist on a remedy? Does the journal actually require that remedy after the authors correct their claim?
+[**Interactive article**](index.html) · [Try the experiment](explore.html) · [Study design](METHODS.md) · [Results](RESULTS.md) · [Reproduce](REPRODUCE.md) · [Cite](CITATION.cff)
 
-In the held-out study, the 3B reader matched [**16 of 17 publication decisions**](RESULTS.md#publication-decisions-on-the-held-out-paper) by answering “no” every time. It missed the only case that required more work. Both readers missed a matched policy change. That pair is described in the [original methods](METHODS.md) and requires the private records to verify.
+A reviewer spots a missing comparison. The authors drop the claim that their method is better. **Do they still need to run the test?** The answer depends on the journal’s rule and the evidence already in the paper.
 
-[Original results](RESULTS.md) · [Study design](METHODS.md) · [Related work](RELATED_WORK.md) · [Qwen evaluation](OPEN_RESULTS.md) · [Phi and Mistral](FAMILY_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
+## Sixteen right answers hid the only miss
 
-## Try the idea
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/strip-dark.svg">
+  <img src="assets/strip-light.svg" width="100%" alt="Qwen 3B answered no every time. All 16 optional cases were correct. The only required case was missed.">
+</picture>
 
-Open [explore.html](explore.html) locally in a browser to change the journal rule and the evidence, then see why 22 changed decisions left one model’s score unchanged. It runs offline and collects no responses.
+On one fictional held-out paper, Qwen 3B matched [16 of 17 publication decisions](RESULTS.md#publication-decisions-on-the-held-out-paper) by answering “no” every time. The 7B reader caught the required case but also demanded extra work in nine optional cases. Both readers missed a matched policy change. That comparison requires the [private study records](METHODS.md) to verify.
+
+ReviewBurden separates three questions. Is the observation correct? Does the reviewer insist on a remedy? Does the journal require it? The [related research](RELATED_WORK.md) explains why each needs a separate test.
+
+## Try the experiment
+
+Download or clone the repository and open [index.html](index.html) in a browser for the illustrated article. Open [explore.html](explore.html) to change the journal rule and the evidence, then see why 22 changed decisions left one model’s score unchanged. Both pages run offline. GitHub’s file view shows their source.
 
 Python 3.10 or later is sufficient. The example and report use only the standard library.
 
@@ -41,7 +50,7 @@ A follow-up on development material gave software two inputs from each model. Di
 | Policy question first | 216 / 216 | 43 / 216 | 43 / 216 |
 | Reporting question first | 95 / 216 | 0 / 216 | 0 / 216 |
 
-Each row uses the same 216 sets of related pages. A perfect switch score hid repeated demands for completed work. These results give us little confidence in either setup for grading.
+Each row uses the same 216 sets of related pages. A perfect switch score hid repeated demands for completed work. Neither question order consistently distinguished completed work from missing work.
 
 ## Run the new evaluation
 
@@ -51,17 +60,24 @@ Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 g
 
 ### Two additional model families
 
-We repeated the exercise with [Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md). Mistral matched 68 of 96 individual work decisions in each order, yet changed 22 answers when we rearranged the evidence. It passed four of 24 complete groups in one order and five in the other. Phi never followed the full response format. We examined that failure separately and ran a [two-choice test](WORK_CHOICE.md) on both models.
+The [same exercise with Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md) exposed different failure modes. Mistral matched 68 of 96 individual work decisions in each order, yet changed 22 answers when the evidence order changed. It passed four of 24 complete groups in one order and five in the other. Phi never followed the full response format. A [two-choice test](WORK_CHOICE.md) examined both models without the full format requirement.
 
 ### Does the right journal matter?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bars-dark.svg">
+  <img src="assets/bars-light.svg" width="100%" alt="In the original order, Qwen 7B changed from no to yes on 97 of 192 applicable policy changes and 29 of 192 unrelated policy changes.">
+</picture>
 
 Qwen 7B in the original order passed **0 of 24** single-journal groups and **0 of 96** two-journal blocks with the work already done. Yet it sometimes distinguished the rules. With the check missing, it changed from no to yes in **97 of 192** pairs when the applicable rule tightened and **29 of 192** when the other journal's rule tightened. Each comparison included 13 tied pairs. None of the four readers got a full set right across both journal names and positions in either order. The [two-journal results](SCOPE_RESULTS.md) include the single-journal baseline and completed-work controls. See the [interpretation](RELATED_WORK.md#a-competing-explanation-to-test).
 
 ### Can the authors fix the claim instead?
 
-In eight new studies we asked whether authors still needed a comparison after withdrawing a claim of superiority. We also asked whether publication was permitted without further evidence. Phi passed one of 16 groups on the first question. The other three models passed none. **No model passed a group on both questions.** Mistral gave the same answer to the two opposite questions in 93 of 128 cases. See the [claim-withdrawal results](TRANSFER_RESULTS.md) and [plan fixed before the run](TRANSFER_PLAN.md).
+Eight new fictional studies posed the decision two ways. Do the authors still need a comparison after withdrawing a claim of superiority? Can the journal publish the paper without more evidence? Phi passed one of 16 groups on the first question. The other three models passed none. **No model passed a group on both questions.** Mistral gave the same answer to the two opposite questions in 93 of 128 cases. See the [claim-withdrawal results](TRANSFER_RESULTS.md) and [plan fixed before the run](TRANSFER_PLAN.md).
 
 ## What can be reproduced
+
+A [clean offline replay](REPRODUCE.md#same-machine-replay) on the same machine matched all 9,280 records and ten exported tables across 26 conditions. These repeated measurements are separate from the private pilot.
 
 Run `python report.py` to rebuild [RESULTS.md](RESULTS.md) from five aggregate CSVs. The policy table is computed from frequencies of joint outcomes, so anyone can check how often both controls passed together. The other tables summarize exported counts.
 

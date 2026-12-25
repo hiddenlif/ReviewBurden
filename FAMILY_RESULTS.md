@@ -1,6 +1,6 @@
 # Phi and Mistral on the open exercise
 
-**Mistral got the same total score after the evidence was rearranged, even though it changed 22 of 96 decisions.** Phi answered in a different format from the one requested, so the primary score cannot tell us how often it chose correctly.
+**Mistral got the same total score after the evidence was rearranged, even though it changed 22 of 96 decisions.** Phi answered in a different format from the one requested, so the primary score cannot establish how often it chose correctly.
 
 [Design and reproduction](FOLLOWUP.md) · [Original Qwen results](OPEN_RESULTS.md) · [Work-only diagnostic](WORK_CHOICE.md)
 
@@ -32,7 +32,7 @@ A reader that always answers “no” gets 72 decisions right and passes zero gr
 
 ### What could be read from Phi's replies?
 
-The [planned secondary rule](data/family_format.csv) accepted three bare answers on three separate lines. It recovered no additional replies. After seeing the first Phi outputs, we added one further exploratory check for three exact comma-separated choices on one line. The parser rejects additional explanations and keeps the requested field order. This check recovered 64 responses per order and changed no Mistral or Qwen counts.
+The [planned secondary rule](data/family_format.csv) accepted three bare answers on three separate lines. It recovered no additional replies. The first Phi outputs prompted a further exploratory check for three exact comma-separated choices on one line. The parser rejects additional explanations and keeps the requested field order. This check recovered 64 responses per order and changed no Mistral or Qwen counts.
 
 | Phi order | Newly readable | Still unusable | Work / 96 | All three / 96 | Groups / 24 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,7 +43,7 @@ In each order, ten groups contained at least one unusable reply. None of the oth
 
 ## Choosing only between yes and no
 
-In a [separate diagnostic](WORK_CHOICE.md), we kept the evidence and asked only the work question. We compared the scores of two allowed next tokens. A tie counted as a miss. These 384 forward passes generated no additional written replies.
+A [separate diagnostic](WORK_CHOICE.md) held the evidence fixed, asked only the work question and compared the scores of two possible next tokens. A tie counted as a miss. These 384 forward passes generated no additional written replies.
 
 | Model | Order | Groups / 24 | Work / 96 | Optional missing / 24 | Optional done / 24 | Required missing / 24 | Required done / 24 | Ties |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -52,11 +52,11 @@ In a [separate diagnostic](WORK_CHOICE.md), we kept the evidence and asked only 
 | Phi-3.5 Mini | Original | 0 | 35 | 5 | 6 | 24 | 0 | 4 |
 | Phi-3.5 Mini | Reversed | 0 | 40 | 8 | 8 | 24 | 0 | 1 |
 
-Phi preferred “yes” for every strict-policy case, whether the check was missing or already complete. The [choice counts](data/work_choice.csv) make this failure visible even when we remove the three-line output requirement. The test also changes the questions and limits the answer space, so subtracting these scores from the full questionnaire scores would not measure the effect of formatting alone.
+Phi preferred “yes” for every strict-policy case, whether the check was missing or already complete. The [choice counts](data/work_choice.csv) make this failure visible even without the three-line output requirement. The test also changes the questions and limits the answer space, so subtracting these scores from the full questionnaire scores would not measure the effect of formatting alone.
 
 ## Scope and provenance
 
-The readers are Microsoft Phi-3.5 Mini Instruct and Mistral 7B Instruct v0.3. Both ran locally with NF4 weights, bfloat16 computation, native chat templates and pinned revisions. We used the same software and device as in the [Qwen evaluation](REPRODUCE.md). Transformers warned about the representation of Phi's rotary position scaling settings. We kept the pinned configuration unchanged. As in the earlier NF4 runs, bitsandbytes loaded its CUDA 12.8 binary with the CUDA 12.9 PyTorch build. All calls completed without retries. The model weights, raw outputs and per-case token scores are excluded from this repository.
+The readers are Microsoft Phi-3.5 Mini Instruct and Mistral 7B Instruct v0.3. Both ran locally with NF4 weights, bfloat16 computation, native chat templates and pinned revisions. The software and device matched those in the [Qwen evaluation](REPRODUCE.md). Transformers warned about the representation of Phi's rotary position scaling settings. The pinned configuration remained unchanged. As in the earlier NF4 runs, bitsandbytes loaded its CUDA 12.8 binary with the CUDA 12.9 PyTorch build. All calls completed without retries. The model weights, raw outputs and per-case token scores are excluded from this repository.
 
 Checks covered the model snapshots, saved prompts, token IDs, decoded replies, individual decisions and aggregate scores.
 

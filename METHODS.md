@@ -2,7 +2,7 @@
 
 ## Research question
 
-A review can identify a valid problem and still ask for a disproportionate remedy. We asked whether AI readers could distinguish evidence needed to settle a scientific claim from work required for publication after the authors narrow or correct the claim.
+A review can identify a valid problem and still ask for a disproportionate remedy. The study tested whether AI readers could distinguish evidence needed to settle a scientific claim from work required for publication after the authors narrow or correct the claim.
 
 Readers evaluated supplied comments. Generating reviews, measuring author effort and assessing human agreement were outside the pilot.
 

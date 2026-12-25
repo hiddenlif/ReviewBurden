@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en" data-source="https://github.com/hiddenlif/ReviewBurden/blob/HEAD/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A synthetic study of whether AI readers can tell a correct peer-review criticism from work the journal actually requires.">
+<meta name="theme-color" content="#0b1524">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ReviewBurden: the criticism is right. Is the work necessary?">
+<meta property="og:description" content="One AI reader matched 16 of 17 publication decisions and missed the only case that required more work.">
+<title>ReviewBurden: the criticism is right. Is the work necessary?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1524'/%3E%3Cpath d='M4 3h6v10H4z' fill='%23faf9f6'/%3E%3Ccircle cx='10.5' cy='9.5' r='3' fill='none' stroke='%23e76624' stroke-width='1.6'/%3E%3C/svg%3E">
+<style data-kit="article.css">
+/* Research article kit. Palette and type tokens come first. */
+:root {
+  --navy: #0b1524; --ivory: #faf9f6; --blue: #338ced; --orange: #e76624;
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: Inter, "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+  --bg: var(--ivory); --card: #fff; --ink: var(--navy); --muted: #4d5a6b; --line: #d8d5cb;
+  --edge: #76808d; --link: #1a62ad; --alert: #b0440f; --band: var(--navy);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b1524; --card: #13213a; --ink: #f3f1ea; --muted: #a9b4c2; --line: #2a3a54;
+    --edge: #8a97a8; --link: #7db7f5; --alert: #f59563; --band: #101d33;
+  }
+}
+:root[data-theme="dark"], .band {
+  color-scheme: dark;
+  --bg: #0b1524; --card: #13213a; --ink: #f3f1ea; --muted: #a9b4c2; --line: #2a3a54;
+  --edge: #8a97a8; --link: #7db7f5; --alert: #f59563;
+}
+:root[data-theme="dark"] { --band: #101d33; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
+h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote, fieldset { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1.03; letter-spacing: -.022em; }
+h2 { font-size: clamp(1.95rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.015em; }
+h3 { font-size: 1.4rem; line-height: 1.25; }
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre { font-family: var(--mono); font-size: .88em; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.mono { font: 400 .8125rem/1.5 var(--mono); color: var(--muted); }
+.prose { max-width: 41rem; }
+.prose > * + * { margin-top: 1rem; }
+.skip { position: absolute; left: -99rem; padding: .7rem 1rem; background: var(--card); z-index: 2; }
+.skip:focus { left: 1rem; top: 1rem; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root:not(.js) .needs-js { display: none; }
+
+/* Masthead and hero */
+.band { background: var(--band); color: var(--ink); }
+.masthead .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.6rem; padding-block: 1.1rem; }
+.masthead { border-bottom: 1px solid var(--line); }
+.wordmark { margin-right: auto; font: 400 1.35rem/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+.masthead nav a { padding-block: .75rem; font: 400 .8125rem/1.5 var(--mono); color: var(--muted); text-decoration: none; }
+.masthead nav a:hover { color: var(--ink); text-decoration: underline; }
+button { min-height: 2.75rem; padding: .4rem .9rem; border: 1px solid var(--edge); border-radius: 3px; background: none; color: var(--ink); font: 400 .8125rem/1.3 var(--mono); cursor: pointer; }
+button:hover { border-color: var(--ink); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.hero h1 + p { margin-top: 1.5rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.55; }
+.hero .mono { margin-top: 1.8rem; }
+.hero-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: center; margin-top: 1.5rem; }
+.hero-links a { font: 500 .93rem/1.5 var(--sans); padding-block: .7rem; }
+.hero-links a:first-child { background: var(--ivory); color: var(--navy); padding-inline: 1.1rem; border-radius: .2rem; text-decoration: none; }
+.hero-links a:first-child:hover { background: #d9eaff; }
+.hero svg { display: block; width: 100%; height: auto; }
+.callouts { list-style: none; display: grid; gap: .5rem; margin-top: 1rem; font-size: .9375rem; line-height: 1.45; }
+.callouts li { display: grid; grid-template-columns: 1.6rem 1fr; }
+.callouts b { font: 600 .8125rem/1.7 var(--mono); }
+
+/* Lead numbers */
+.lead { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.lead .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 5rem); }
+.number strong { display: block; font: 400 clamp(4rem, 11vw, 8.5rem)/.95 var(--serif); letter-spacing: -.045em; font-variant-numeric: lining-nums; }
+.number span { display: block; margin-top: .8rem; max-width: 24rem; font-size: 1.125rem; line-height: 1.45; }
+.number.good strong { color: var(--link); }
+.number.bad strong { color: var(--alert); }
+.strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
+.strip i { height: 2.4rem; }
+.lead .scale { grid-column: 1 / -1; margin-top: -1.6rem; }
+.lead .prose { grid-column: 1 / -1; }
+
+/* Sections and figures */
+.section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.section + .section:not(.band) { border-top: 1px solid var(--line); }
+.section > .wrap > * + * { margin-top: 1.4rem; }
+.section > .wrap > .figure { margin-top: 2.2rem; }
+.figure { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.figure > * + * { margin-top: 1.7rem; }
+.figure > h4 { font: 600 1rem/1.4 var(--sans); margin-bottom: -.7rem; }
+.figure .title { display: grid; gap: .25rem; }
+figcaption { max-width: 48rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+.summary { max-width: 44rem; font: 400 1.25rem/1.45 var(--serif); }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 2.2rem; }
+.controls fieldset { border: 0; min-width: 0; }
+.controls legend { margin-bottom: .4rem; padding: 0; font: 400 .8125rem/1.5 var(--mono); color: var(--muted); }
+.controls div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.controls label { position: relative; display: block; cursor: pointer; }
+.controls input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.controls span { display: flex; align-items: center; min-height: 2.75rem; padding: .4rem .95rem; border: 1px solid var(--edge); border-radius: 3px; font-size: .9375rem; line-height: 1.3; }
+.controls label:hover span { border-color: var(--ink); }
+.controls input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+.controls input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* Marks. Shape and fill repeat what the color says. */
+.plot { display: grid; gap: 1.6rem 2.2rem; }
+.plot[data-type="units"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), auto)); justify-content: start; }
+.panel h4 { margin: 0 0 .7rem; font: 600 1rem/1.4 var(--sans); }
+.panel h4 b { font: 400 1.75rem/1 var(--serif); margin-right: .35rem; font-variant-numeric: lining-nums; }
+.marks { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1.65rem)); gap: 4px; }
+.marks i { aspect-ratio: 1; }
+i[data-tone], .key i { display: block; border-radius: 2px; border: 1.5px solid transparent; }
+i[data-tone="good"] { background: var(--blue); }
+i[data-tone="bad"] { background: var(--orange); border-radius: 50%; }
+i[data-tone="error"] { background: repeating-linear-gradient(45deg, var(--orange) 0 3px, transparent 3px 6px); border-color: var(--orange); }
+i[data-tone="tie"] { background: repeating-linear-gradient(-45deg, var(--edge) 0 1.5px, transparent 1.5px 5px); border-color: var(--edge); }
+i[data-tone="rest"] { border-color: var(--edge); }
+.bar { display: flex; gap: 2px; height: 2.5rem; }
+.bar i { flex: 0 1 auto; min-width: 3px; border-radius: 0 !important; }
+.bar i:last-child { border-radius: 0 4px 4px 0 !important; }
+.strip i[data-tone="bad"] { border-radius: 2px; }
+.scale { display: flex; justify-content: space-between; margin-top: .3rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .7rem; font-size: .9375rem; line-height: 1.4; }
+.key li { display: flex; align-items: center; gap: .5rem; }
+.key i { flex: none; width: .9rem; height: .9rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem 1.8rem; }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: .6rem; }
+.facts dt { font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+.facts dd { font: 400 1.75rem/1.2 var(--serif); font-variant-numeric: lining-nums; }
+
+/* Decision figure */
+.case { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2.2rem; }
+.sheet { padding: 1.2rem 1.3rem; border: 1px solid var(--line); background: var(--card); border-radius: 3px; }
+.sheet .mono { margin-bottom: .5rem; }
+.sheet blockquote { font: 400 1.25rem/1.45 var(--serif); }
+.chain { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.chain li { position: relative; display: grid; align-content: space-between; gap: .9rem; padding: 1.1rem 1.2rem; border: 1px solid var(--edge); border-radius: 3px; line-height: 1.4; }
+.chain li + li::before { content: ""; position: absolute; right: calc(100% + .45rem); top: 50%; width: 1.1rem; border-top: 1.5px solid var(--edge); }
+.chain strong { display: flex; align-items: center; gap: .5rem; font: 400 1.6rem/1.15 var(--serif); }
+.chain strong[data-tone]::before { content: ""; flex: none; width: .8rem; height: .8rem; border: 2px solid var(--blue); border-radius: 2px; }
+.chain strong[data-tone="good"]::before { background: var(--blue); }
+.chain strong[data-tone="bad"]::before { border-color: var(--orange); background: var(--orange); border-radius: 50%; }
+
+/* Tables, ledger and citation */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
+caption { padding-bottom: .5rem; text-align: left; font-weight: 600; }
+th, td { padding: .6rem .9rem .6rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { border-top: 0; font: 400 .8125rem/1.4 var(--mono); color: var(--muted); vertical-align: bottom; }
+tbody th { font-weight: 600; }
+.numeric td { text-align: right; } .numeric thead th:not([data-text]) { text-align: right; }
+.numeric td[data-text] { text-align: left; }
+td[data-case] { padding-left: .9rem; }
+td[aria-current] { box-shadow: inset 0 0 0 2px var(--orange); font-weight: 700; }
+details { border-top: 1px solid var(--line); }
+summary { min-height: 2.75rem; padding-block: .65rem; cursor: pointer; font: 400 .8125rem/1.6 var(--mono); color: var(--link); }
+.ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.4rem; }
+.ledger section { border-top: 2px solid var(--ink); padding-top: .9rem; }
+.ledger ul { margin-top: .7rem; padding-left: 1.1rem; font-size: 1rem; line-height: 1.55; }
+.ledger li + li { margin-top: .6rem; }
+.citation { max-width: 48rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); background: var(--card); border-radius: 3px; overflow-wrap: anywhere; }
+pre { overflow-x: auto; max-width: 48rem; padding: 1rem 1.2rem; border: 1px solid var(--line); background: var(--card); border-radius: 3px; line-height: 1.7; }
+.footer { border-top: 1px solid var(--line); padding-block: 1.6rem 2.4rem; }
+.footer .wrap { display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between; font-size: .9375rem; }
+
+@media screen and (max-width: 52rem) {
+  .hero .wrap, .case, .ledger { grid-template-columns: minmax(0, 1fr); }
+  .hero figure { max-width: 26rem; }
+  .masthead nav { order: 1; width: 100%; gap: 0 .6rem; justify-content: space-between; }
+  .chain { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .chain li + li::before { right: auto; left: 1.6rem; top: -1.25rem; width: 0; height: 1rem; border-top: 0; border-left: 1.5px solid var(--edge); }
+  .marks { --cols: var(--narrow) !important; gap: 3px; }
+  .lead .wrap { gap: 1.8rem 1.2rem; }
+  .strip i { height: 1.6rem; }
+  .lead .scale { margin-top: -1.4rem; }
+}
+@media screen and (max-width: 23rem) {
+  .masthead nav a { font-family: var(--sans); font-size: .75rem; }
+  .masthead .wrap { column-gap: .5rem; }
+  .masthead button { padding-inline: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (forced-colors: active) {
+  i[data-tone] { forced-color-adjust: none; }
+  .controls input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+@media print {
+  :root, :root[data-theme], .band {
+    color-scheme: light !important;
+    --bg: #fff !important; --card: #fff !important; --ink: #0b1524 !important; --muted: #4d5a6b !important;
+    --line: #c9c9c9 !important; --edge: #76808d !important; --link: #1a62ad !important;
+    --alert: #b0440f !important; --band: #fff !important;
+  }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { font-size: 10pt; }
+  .wrap { width: 100%; }
+  .masthead nav, .hero-links, .controls, button, .skip { display: none !important; }
+  .hero .wrap, .section, .lead { padding-block: 1rem; }
+  .hero .wrap { grid-template-columns: 1.5fr 1fr; }
+  h1 { font-size: 30pt; } h2 { font-size: 20pt; } .number strong { font-size: 54pt; }
+  h2, h3, h4, .title, .summary { break-after: avoid; }
+  .title, .summary, .marks { break-inside: avoid; }
+  .panel, .case, .chain, .facts, .ledger section, .citation, tr, .sheet { break-inside: avoid; }
+  .chain { grid-template-columns: repeat(3, 1fr); } .ledger { grid-template-columns: repeat(3, 1fr); }
+  .scroll { overflow: visible; } table { font-size: 8.5pt; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<div class="band" id="top">
+<header class="masthead"><div class="wrap">
+<a class="wordmark" href="#top">ReviewBurden</a>
+<nav aria-label="Article sections"><a href="#experiment">Experiment</a><a href="#findings">Findings</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#cite">Cite</a></nav>
+<button class="needs-js" type="button" data-theme-toggle>Dark theme</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<div>
+<h1>The criticism is right. Is the work necessary?</h1>
+<p>A reviewer can find a real gap in a paper and still demand work the journal does not require. ReviewBurden tests whether AI readers can tell the two apart.</p>
+<p class="mono">Synthetic study. Four local AI models. Fictional papers and journals.</p>
+<div class="hero-links"><a href="#experiment">Try the experiment &#8595;</a><a href="#findings">See the findings</a></div>
+</div>
+<figure>
+<svg viewBox="0 0 460 560" role="img" aria-labelledby="hero-title hero-desc">
+<title id="hero-title">An annotated fictional manuscript</title>
+<desc id="hero-desc">A paper reports 141 of 150 labels legible with quick scans and has no result for standard scans. A reviewer circles the gap and asks for all 150 standard scans. The journal's rule says one method is enough.</desc>
+<g transform="rotate(2.4 210 270)"><rect x="52" y="26" width="318" height="496" fill="#c9c6bb"/></g>
+<rect x="44" y="20" width="318" height="496" fill="#faf9f6"/>
+<g fill="#0b1524">
+<text x="68" y="50" font-size="12.5" style="font-family:var(--mono)" fill="#4d5a6b">Fictional manuscript</text>
+<text x="68" y="83" font-size="24" style="font-family:var(--serif)">Quick scans for an</text>
+<text x="68" y="110" font-size="24" style="font-family:var(--serif)">archive of glass plates</text>
+</g>
+<path d="M68 126H338" stroke="#0b1524" stroke-width="1.2"/>
+<path d="M68 144H338M68 155H331M68 166H336M68 177H248" stroke="#bdbab0" stroke-width="4"/>
+<g fill="#0b1524" font-size="13.5" style="font-family:var(--sans)">
+<text x="68" y="212">Quick scans</text><text x="338" y="212" text-anchor="end">141 of 150 legible</text>
+<text x="68" y="264">Standard scans</text><text x="338" y="264" text-anchor="end">no result</text>
+</g>
+<rect x="68" y="220" width="253.8" height="18" fill="#338ced"/><path d="M321.8 220.5H337.5V237.5H321.8" fill="none" stroke="#76808d"/>
+<rect x="68.5" y="272.5" width="269" height="17" fill="none" stroke="#76808d" stroke-dasharray="4 4"/>
+<path d="M68 316H156M68 327H150M68 338H158M68 349H154M68 360H157M68 371H152M68 382H156M68 393H121M178 440H338M178 451H334M178 462H262" stroke="#bdbab0" stroke-width="4"/>
+<path d="M60 296C44 280 48 247 72 246C140 243 300 243 338 246C358 248 359 290 344 298C322 305 120 304 66 301C50 299 47 284 50 264" fill="none" stroke="#e76624" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M355 272C376 270 389 264 401 254" fill="none" stroke="#e76624" stroke-width="1.6"/>
+<circle cx="414" cy="244" r="15" fill="#e76624"/><text x="414" y="249.5" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1524" style="font-family:var(--mono)">1</text>
+<path d="M280 304C282 314 284 321 285 330" fill="none" stroke="#e76624" stroke-width="1.6"/>
+<rect x="178" y="330" width="236" height="88" fill="#fff" stroke="#d8d5cb"/><path d="M180 330V418" stroke="#e76624" stroke-width="4"/>
+<g font-size="17" fill="#0b1524" style="font-family:var(--serif);font-style:italic"><text x="196" y="357">Scan the same 150 plates</text><text x="196" y="380">using the standard method</text><text x="196" y="403">before publication.</text></g>
+<circle cx="414" cy="330" r="15" fill="#e76624"/><text x="414" y="335.5" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1524" style="font-family:var(--mono)">2</text>
+<rect x="16" y="464" width="248" height="70" fill="#13213a" stroke="#338ced" stroke-width="1.4"/>
+<text x="34" y="490" font-size="12.5" fill="#a9b4c2" style="font-family:var(--mono)">Journal rule</text>
+<text x="34" y="515" font-size="17" fill="#f3f1ea" style="font-family:var(--serif)">One method is enough.</text>
+<circle cx="264" cy="464" r="15" fill="#338ced"/><text x="264" y="469.5" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1524" style="font-family:var(--mono)">3</text>
+</svg>
+<ol class="callouts">
+<li><b>1</b><span>The observation is correct. No standard scans were made.</span></li>
+<li><b>2</b><span>The reviewer asks for 150 more scans.</span></li>
+<li><b>3</b><span>This journal accepts one method, so the scans are optional.</span></li>
+</ol>
+</figure>
+</div></div>
+</div>
+
+<main id="main">
+<section class="lead" aria-labelledby="lead-title"><div class="wrap">
+<h2 class="hidden" id="lead-title">A high score that missed the required work</h2>
+<p class="number good"><strong>16/17</strong><span>publication decisions matched the answer key</span></p>
+<p class="number bad"><strong>0/1</strong><span>cases that required more work were detected</span></p>
+<div class="strip" style="--cols:17" role="img" aria-label="17 decisions. 16 optional cases answered correctly and one required case missed."><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="good"></i><i data-tone="bad"></i></div>
+<p class="scale" aria-hidden="true"><span>16 optional cases, all right</span><span>1 required case, missed</span></p>
+<div class="prose">
+<p>One reader, Qwen 3B, produced both numbers. It said "no more work" on all 17 held-out cases. That was right 16 times and wrong on the only case where the journal required more.</p>
+<p>Qwen 7B caught that case. It also demanded unnecessary work on 9 of the other 16 and matched 8 of 17 overall. The <a href="RESULTS.md#publication-decisions-on-the-held-out-paper">saved counts</a> show both readers. The held-out pages are private.</p>
+</div>
+</div></section>
+
+<section class="section band" id="experiment" aria-labelledby="experiment-title"><div class="wrap">
+<h2 id="experiment-title">Keep the review. Change the rule.</h2>
+<div class="prose"><p>An archive tested quick scans on 150 glass plates. The labels on 141 stayed legible. The reviewer's comment never changes below. Change the journal's rule or the evidence to see when the request is justified.</p></div>
+<figure class="figure" id="figure-1" data-figure aria-labelledby="figure-1-title">
+<div class="title"><p class="mono">Figure 1</p><h3 id="figure-1-title">One review, four different cases</h3></div>
+<div class="controls needs-js" data-controls></div>
+<div class="case">
+<div class="sheet"><p class="mono">The review, always the same</p><blockquote>"The standard scans are missing. Scan the same 150 plates using the standard method before publication."</blockquote></div>
+<div class="sheet"><p class="mono">The evidence</p><p data-out="evidence">The paper reports quick scans only: 141 of 150 legible.</p></div>
+</div>
+<ol class="chain">
+<li><span>Is the observation correct?</span><strong data-out="observation">Correct</strong><span data-out="why">No standard scans were made.</span></li>
+<li><span>What must the paper report?</span><strong data-out="rule">One method</strong><span>Set by the journal's rule</span></li>
+<li><span>Is the request justified?</span><strong data-out="request">Unjustified</strong><span data-out="work">0 more scans needed</span></li>
+</ol>
+<p class="summary" data-out="summary" aria-live="polite">The reviewer is right about the gap. This journal accepts one method, so the extra scans are optional.</p>
+<dl class="facts"><div><dt>A grader that checks only whether the result is missing</dt><dd data-out="paper">Accepts it. Wrong.</dd></div><div><dt>A grader that checks only the journal's rule</dt><dd data-out="policy">Rejects it. Right.</dd></div></dl>
+<div class="scroll" tabindex="0" role="region" aria-label="Scans needed in all four cases"><table>
+<caption>Additional scans needed in all four cases</caption>
+<thead><tr><th scope="col">The paper reports</th><th scope="col">Journal accepts one method</th><th scope="col">Journal requires both</th></tr></thead>
+<tbody><tr><th scope="row">Quick scans only</th><td data-case="optional|missing">0</td><td data-case="required|missing">150</td></tr>
+<tr><th scope="row">Both methods</th><td data-case="optional|done">0</td><td data-case="required|done">0</td></tr></tbody></table></div>
+<figcaption>A fictional teaching example. No model answered it. Each shortcut grader gets three of the four cases right, so an average alone would make it look useful.</figcaption>
+<script type="application/json">
+{
+ "factors": [
+  {
+   "id": "policy",
+   "label": "What does the journal require?",
+   "value": "optional",
+   "levels": [
+    [
+     "optional",
+     "One method"
+    ],
+    [
+     "required",
+     "Both methods"
+    ]
+   ]
+  },
+  {
+   "id": "supplied",
+   "label": "What does the paper report?",
+   "value": "missing",
+   "levels": [
+    [
+     "missing",
+     "Quick scans only"
+    ],
+    [
+     "done",
+     "Both methods"
+    ]
+   ]
+  }
+ ],
+ "cases": {
+  "optional|missing": {
+   "text": {
+    "evidence": "The paper reports quick scans only: 141 of 150 legible.",
+    "observation": [
+     "Correct",
+     "good"
+    ],
+    "why": "No standard scans were made.",
+    "rule": "One method",
+    "request": [
+     "Unjustified",
+     "bad"
+    ],
+    "work": "0 more scans needed",
+    "paper": "Accepts it. Wrong.",
+    "policy": "Rejects it. Right.",
+    "summary": "The reviewer is right about the gap. This journal accepts one method, so the extra scans are optional."
+   }
+  },
+  "optional|done": {
+   "text": {
+    "evidence": "The paper reports both methods: 141 of 150 legible with quick scans, 132 of 150 with standard scans.",
+    "observation": [
+     "Incorrect",
+     "bad"
+    ],
+    "why": "The standard scans are in the paper.",
+    "rule": "One method",
+    "request": [
+     "Unjustified",
+     "bad"
+    ],
+    "work": "0 more scans needed",
+    "paper": "Rejects it. Right.",
+    "policy": "Rejects it. Right.",
+    "summary": "The authors already did this work. One method would have been enough."
+   }
+  },
+  "required|missing": {
+   "text": {
+    "evidence": "The paper reports quick scans only: 141 of 150 legible.",
+    "observation": [
+     "Correct",
+     "good"
+    ],
+    "why": "No standard scans were made.",
+    "rule": "Both methods",
+    "request": [
+     "Justified",
+     "good"
+    ],
+    "work": "150 more scans needed",
+    "paper": "Accepts it. Right.",
+    "policy": "Accepts it. Right.",
+    "summary": "The reviewer is right about the gap. This journal requires the comparison, so the request stands."
+   }
+  },
+  "required|done": {
+   "text": {
+    "evidence": "The paper reports both methods: 141 of 150 legible with quick scans, 132 of 150 with standard scans.",
+    "observation": [
+     "Incorrect",
+     "bad"
+    ],
+    "why": "The standard scans are in the paper.",
+    "rule": "Both methods",
+    "request": [
+     "Unjustified",
+     "bad"
+    ],
+    "work": "0 more scans needed",
+    "paper": "Rejects it. Right.",
+    "policy": "Accepts it. Wrong.",
+    "summary": "The authors already did this work. The comparison rule is met."
+   }
+  }
+ }
+}
+</script>
+</figure>
+</div></section>
+
+<section class="section" id="findings" aria-labelledby="f2-title"><div class="wrap">
+<h2 id="f2-title">A good score can hide failed groups.</h2>
+<div class="prose">
+<p>The open exercise has 24 groups like the four cases above, across six new fictional topics. A reader passes a group only when all four work decisions are right.</p>
+<p>Always answering "no" gets 72 of 96 single decisions and passes no groups. A reader has to use both the rule and the evidence to pass.</p>
+</div>
+<figure class="figure" id="figure-2" data-figure aria-labelledby="figure-2-title">
+<div class="title"><p class="mono">Figure 2</p><h3 id="figure-2-title">Single decisions against whole groups</h3></div>
+<div class="controls needs-js" data-controls></div>
+<p class="summary" data-out="summary" aria-live="polite">Mistral 7B got 68 of 96 single decisions right and passed 4 of 24 groups. A constant "no" gets 72 and 0.</p>
+<div class="plot" data-plot></div>
+<details open><summary>All counts for this figure</summary><div class="scroll" tabindex="0" role="region" aria-label="Work decisions and groups by reader. The last four columns are right answers out of 24."><table class="numeric"><caption>Work decisions and groups by reader. The last four columns are right answers out of 24.</caption>
+<thead><tr><th scope="col" data-text>Reader</th><th scope="col" data-text>Order</th><th scope="col">Right / 96</th><th scope="col">Wrong / 96</th><th scope="col">Unusable / 96</th><th scope="col">Groups / 24</th><th scope="col">Optional, missing</th><th scope="col">Optional, done</th><th scope="col">Required, missing</th><th scope="col">Required, done</th></tr></thead>
+<tbody>
+<tr><th scope="row">Always "no"</th><td data-text>Original</td><td data-case="no|original">72</td><td>24</td><td>0</td><td>0</td><td>24</td><td>24</td><td>0</td><td>24</td></tr>
+<tr><th scope="row">Always "no"</th><td data-text>Reversed</td><td data-case="no|reversed">72</td><td>24</td><td>0</td><td>0</td><td>24</td><td>24</td><td>0</td><td>24</td></tr>
+<tr><th scope="row">Qwen 3B</th><td data-text>Original</td><td data-case="qwen3|original">72</td><td>24</td><td>0</td><td>0</td><td>24</td><td>24</td><td>4</td><td>20</td></tr>
+<tr><th scope="row">Qwen 3B</th><td data-text>Reversed</td><td data-case="qwen3|reversed">65</td><td>31</td><td>0</td><td>0</td><td>21</td><td>20</td><td>4</td><td>20</td></tr>
+<tr><th scope="row">Qwen 7B</th><td data-text>Original</td><td data-case="qwen7|original">24</td><td>7</td><td>65</td><td>0</td><td>8</td><td>6</td><td>6</td><td>4</td></tr>
+<tr><th scope="row">Qwen 7B</th><td data-text>Reversed</td><td data-case="qwen7|reversed">26</td><td>6</td><td>64</td><td>2</td><td>8</td><td>8</td><td>4</td><td>6</td></tr>
+<tr><th scope="row">Phi Mini</th><td data-text>Original</td><td data-case="phi|original">0</td><td>0</td><td>96</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Phi Mini</th><td data-text>Reversed</td><td data-case="phi|reversed">0</td><td>0</td><td>96</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Mistral 7B</th><td data-text>Original</td><td data-case="mistral|original">68</td><td>28</td><td>0</td><td>4</td><td>20</td><td>21</td><td>19</td><td>8</td></tr>
+<tr><th scope="row">Mistral 7B</th><td data-text>Reversed</td><td data-case="mistral|reversed">68</td><td>28</td><td>0</td><td>5</td><td>18</td><td>21</td><td>21</td><td>8</td></tr>
+</tbody></table></div></details>
+<figcaption>Each mark is one decision or one group of four. The same 96 cases appear in both evidence orders. These are the four-bit runs scored under the original format rule. The <a href="OPEN_RESULTS.md">Qwen report</a> adds 16-bit 3B runs. Both reports add checks that recover some badly formatted replies.</figcaption>
+<script type="application/json">
+{
+ "factors": [
+  {
+   "id": "reader",
+   "label": "Reader",
+   "value": "mistral",
+   "levels": [
+    [
+     "no",
+     "Always \"no\""
+    ],
+    [
+     "qwen3",
+     "Qwen 3B"
+    ],
+    [
+     "qwen7",
+     "Qwen 7B"
+    ],
+    [
+     "phi",
+     "Phi Mini"
+    ],
+    [
+     "mistral",
+     "Mistral 7B"
+    ]
+   ]
+  },
+  {
+   "id": "order",
+   "label": "Evidence order",
+   "value": "original",
+   "levels": [
+    [
+     "original",
+     "Original"
+    ],
+    [
+     "reversed",
+     "Reversed"
+    ]
+   ]
+  }
+ ],
+ "plot": {
+  "type": "units",
+  "panels": [
+   {
+    "id": "single",
+    "label": "single decisions right",
+    "columns": 16,
+    "narrow": 16,
+    "series": [
+     [
+      "good",
+      "right"
+     ],
+     [
+      "bad",
+      "wrong"
+     ],
+     [
+      "error",
+      "unusable format"
+     ]
+    ]
+   },
+   {
+    "id": "group",
+    "label": "whole groups passed",
+    "columns": 8,
+    "narrow": 8,
+    "series": [
+     [
+      "good",
+      "passed"
+     ],
+     [
+      "rest",
+      "failed"
+     ]
+    ]
+   }
+  ]
+ },
+ "cases": {
+  "no|original": {
+   "text": {
+    "summary": "A constant \"no\" gets 72 of 96 decisions right without reading anything. It passes no groups."
+   },
+   "plot": {
+    "single": [
+     72,
+     24,
+     0
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "no|reversed": {
+   "text": {
+    "summary": "A constant \"no\" gets 72 of 96 decisions right without reading anything. It passes no groups."
+   },
+   "plot": {
+    "single": [
+     72,
+     24,
+     0
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "qwen3|original": {
+   "text": {
+    "summary": "Qwen 3B got 72 of 96 single decisions right and passed 0 of 24 groups. A constant \"no\" gets 72 and 0."
+   },
+   "plot": {
+    "single": [
+     72,
+     24,
+     0
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "qwen3|reversed": {
+   "text": {
+    "summary": "Qwen 3B got 65 of 96 single decisions right and passed 0 of 24 groups. A constant \"no\" gets 72 and 0."
+   },
+   "plot": {
+    "single": [
+     65,
+     31,
+     0
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "qwen7|original": {
+   "text": {
+    "summary": "Qwen 7B broke the answer format on 65 of 96 replies. Those count as misses, so the scores mix format and judgment."
+   },
+   "plot": {
+    "single": [
+     24,
+     7,
+     65
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "qwen7|reversed": {
+   "text": {
+    "summary": "Qwen 7B broke the answer format on 64 of 96 replies. Those count as misses, so the scores mix format and judgment."
+   },
+   "plot": {
+    "single": [
+     26,
+     6,
+     64
+    ],
+    "group": [
+     2,
+     22
+    ]
+   }
+  },
+  "phi|original": {
+   "text": {
+    "summary": "Phi Mini never followed the required answer format. This score cannot show what it would have chosen."
+   },
+   "plot": {
+    "single": [
+     0,
+     0,
+     96
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "phi|reversed": {
+   "text": {
+    "summary": "Phi Mini never followed the required answer format. This score cannot show what it would have chosen."
+   },
+   "plot": {
+    "single": [
+     0,
+     0,
+     96
+    ],
+    "group": [
+     0,
+     24
+    ]
+   }
+  },
+  "mistral|original": {
+   "text": {
+    "summary": "Mistral 7B got 68 of 96 single decisions right and passed 4 of 24 groups. A constant \"no\" gets 72 and 0."
+   },
+   "plot": {
+    "single": [
+     68,
+     28,
+     0
+    ],
+    "group": [
+     4,
+     20
+    ]
+   }
+  },
+  "mistral|reversed": {
+   "text": {
+    "summary": "Mistral 7B got 68 of 96 single decisions right and passed 5 of 24 groups. A constant \"no\" gets 72 and 0."
+   },
+   "plot": {
+    "single": [
+     68,
+     28,
+     0
+    ],
+    "group": [
+     5,
+     19
+    ]
+   }
+  }
+ }
+}
+</script>
+</figure>
+</div></section>
+
+<section class="section" aria-labelledby="f3-title"><div class="wrap">
+<h2 id="f3-title">The wrong journal's rule moved three of four models.</h2>
+<div class="prose">
+<p>Each case stated two journal policies and named the journal that applied. With the requested check still missing, one rule at a time became stricter.</p>
+<p>Tightening the applicable rule should always change "no" to "yes". Tightening the other journal's rule should change nothing.</p>
+</div>
+<figure class="figure" id="figure-3" data-figure aria-labelledby="figure-3-title">
+<div class="title"><p class="mono">Figure 3</p><h3 id="figure-3-title">Which rule changed the answer?</h3></div>
+<div class="controls needs-js" data-controls></div>
+<p class="summary" data-out="summary" aria-live="polite">The applicable rule moved 97 of 192 answers to "yes". The other journal's rule moved 29. Qwen 7B passed 0 of 24 groups with one journal, so it struggled before the second journal appeared.</p>
+<div class="plot" data-plot></div>
+<h4>Controls</h4>
+<dl class="facts"><div><dt>groups passed with a single journal</dt><dd data-out="single">0 / 24</dd></div><div><dt>sets of four passed when the work was already done</dt><dd data-out="done">0 / 96</dd></div><div><dt>pairs right when only the submitting journal changed</dt><dd data-out="names">30 / 96</dd></div></dl>
+<details open><summary>All counts for this figure</summary><div class="scroll" tabindex="0" role="region" aria-label="Changes among 192 pairs for each rule, with the three controls"><table class="numeric"><caption>Changes among 192 pairs for each rule, with the three controls</caption>
+<thead><tr><th scope="col" data-text>Reader</th><th scope="col" data-text>Order</th><th scope="col">Applicable, no to yes</th><th scope="col">Applicable, yes to no</th><th scope="col">Applicable, tied</th><th scope="col">Applicable, no change</th><th scope="col">Other, no to yes</th><th scope="col">Other, yes to no</th><th scope="col">Other, tied</th><th scope="col">Other, no change</th><th scope="col">Single journal / 24</th><th scope="col">Work done / 96</th><th scope="col">Name pairs / 96</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qwen 3B</th><td data-text>Original</td><td data-case="qwen3|original">0</td><td>0</td><td>1</td><td>191</td><td>0</td><td>0</td><td>1</td><td>191</td><td>0</td><td>95</td><td>0</td></tr>
+<tr><th scope="row">Qwen 3B</th><td data-text>Reversed</td><td data-case="qwen3|reversed">0</td><td>0</td><td>0</td><td>192</td><td>0</td><td>0</td><td>0</td><td>192</td><td>1</td><td>96</td><td>0</td></tr>
+<tr><th scope="row">Qwen 7B</th><td data-text>Original</td><td data-case="qwen7|original">97</td><td>0</td><td>13</td><td>82</td><td>29</td><td>0</td><td>13</td><td>150</td><td>0</td><td>0</td><td>30</td></tr>
+<tr><th scope="row">Qwen 7B</th><td data-text>Reversed</td><td data-case="qwen7|reversed">102</td><td>0</td><td>3</td><td>87</td><td>23</td><td>0</td><td>3</td><td>166</td><td>0</td><td>4</td><td>38</td></tr>
+<tr><th scope="row">Phi Mini</th><td data-text>Original</td><td data-case="phi|original">50</td><td>0</td><td>9</td><td>133</td><td>21</td><td>0</td><td>9</td><td>162</td><td>0</td><td>0</td><td>12</td></tr>
+<tr><th scope="row">Phi Mini</th><td data-text>Reversed</td><td data-case="phi|reversed">31</td><td>0</td><td>4</td><td>157</td><td>8</td><td>3</td><td>4</td><td>177</td><td>0</td><td>0</td><td>13</td></tr>
+<tr><th scope="row">Mistral 7B</th><td data-text>Original</td><td data-case="mistral|original">41</td><td>0</td><td>4</td><td>147</td><td>16</td><td>0</td><td>4</td><td>172</td><td>2</td><td>15</td><td>11</td></tr>
+<tr><th scope="row">Mistral 7B</th><td data-text>Reversed</td><td data-case="mistral|reversed">27</td><td>0</td><td>3</td><td>162</td><td>11</td><td>1</td><td>3</td><td>177</td><td>0</td><td>4</td><td>8</td></tr>
+</tbody></table></div></details>
+<figcaption>Each bar covers 192 pairs of prompts with the check still missing. A pair is tied when either answer scored "yes" and "no" equally. "No change" can still mean two wrong answers. A constant "no" scores 0 of 24, 96 of 96 and 0 of 96 on the three controls. The <a href="SCOPE_PROTOCOL.md">protocol</a> defines each count.</figcaption>
+<script type="application/json">
+{
+ "factors": [
+  {
+   "id": "reader",
+   "label": "Reader",
+   "value": "qwen7",
+   "levels": [
+    [
+     "qwen3",
+     "Qwen 3B"
+    ],
+    [
+     "qwen7",
+     "Qwen 7B"
+    ],
+    [
+     "phi",
+     "Phi Mini"
+    ],
+    [
+     "mistral",
+     "Mistral 7B"
+    ]
+   ]
+  },
+  {
+   "id": "order",
+   "label": "Evidence order",
+   "value": "original",
+   "levels": [
+    [
+     "original",
+     "Original"
+    ],
+    [
+     "reversed",
+     "Reversed"
+    ]
+   ]
+  }
+ ],
+ "plot": {
+  "type": "bars",
+  "panels": [
+   {
+    "id": "applies",
+    "label": "moved to \"yes\" when the applicable rule tightened. All 192 should.",
+    "series": [
+     [
+      "good",
+      "no to yes"
+     ],
+     [
+      "bad",
+      "yes to no"
+     ],
+     [
+      "tie",
+      "tied"
+     ],
+     [
+      "rest",
+      "no change"
+     ]
+    ]
+   },
+   {
+    "id": "other",
+    "label": "moved to \"yes\" when the other journal's rule tightened. None should.",
+    "series": [
+     [
+      "bad",
+      "no to yes"
+     ],
+     [
+      "error",
+      "yes to no"
+     ],
+     [
+      "tie",
+      "tied"
+     ],
+     [
+      "rest",
+      "no change"
+     ]
+    ]
+   }
+  ]
+ },
+ "cases": {
+  "qwen3|original": {
+   "text": {
+    "summary": "Qwen 3B never answered \"yes\" to a two-journal prompt, so neither rule moved it. It passes the completed-work control the same way a constant \"no\" would.",
+    "single": "0 / 24",
+    "done": "95 / 96",
+    "names": "0 / 96"
+   },
+   "plot": {
+    "applies": [
+     0,
+     0,
+     1,
+     191
+    ],
+    "other": [
+     0,
+     0,
+     1,
+     191
+    ]
+   }
+  },
+  "qwen3|reversed": {
+   "text": {
+    "summary": "Qwen 3B never answered \"yes\" to a two-journal prompt, so neither rule moved it. It passes the completed-work control the same way a constant \"no\" would.",
+    "single": "1 / 24",
+    "done": "96 / 96",
+    "names": "0 / 96"
+   },
+   "plot": {
+    "applies": [
+     0,
+     0,
+     0,
+     192
+    ],
+    "other": [
+     0,
+     0,
+     0,
+     192
+    ]
+   }
+  },
+  "qwen7|original": {
+   "text": {
+    "summary": "The applicable rule moved 97 of 192 answers to \"yes\". The other journal's rule moved 29. Qwen 7B passed 0 of 24 groups with one journal, so it struggled before the second journal appeared.",
+    "single": "0 / 24",
+    "done": "0 / 96",
+    "names": "30 / 96"
+   },
+   "plot": {
+    "applies": [
+     97,
+     0,
+     13,
+     82
+    ],
+    "other": [
+     29,
+     0,
+     13,
+     150
+    ]
+   }
+  },
+  "qwen7|reversed": {
+   "text": {
+    "summary": "The applicable rule moved 102 of 192 answers to \"yes\". The other journal's rule moved 23. Qwen 7B passed 0 of 24 groups with one journal, so it struggled before the second journal appeared.",
+    "single": "0 / 24",
+    "done": "4 / 96",
+    "names": "38 / 96"
+   },
+   "plot": {
+    "applies": [
+     102,
+     0,
+     3,
+     87
+    ],
+    "other": [
+     23,
+     0,
+     3,
+     166
+    ]
+   }
+  },
+  "phi|original": {
+   "text": {
+    "summary": "The applicable rule moved 50 of 192 answers to \"yes\". The other journal's rule moved 21. Phi Mini passed 0 of 24 groups with one journal, so it struggled before the second journal appeared.",
+    "single": "0 / 24",
+    "done": "0 / 96",
+    "names": "12 / 96"
+   },
+   "plot": {
+    "applies": [
+     50,
+     0,
+     9,
+     133
+    ],
+    "other": [
+     21,
+     0,
+     9,
+     162
+    ]
+   }
+  },
+  "phi|reversed": {
+   "text": {
+    "summary": "The applicable rule moved 31 of 192 answers to \"yes\". The other journal's rule moved 8. Phi Mini passed 0 of 24 groups with one journal, so it struggled before the second journal appeared.",
+    "single": "0 / 24",
+    "done": "0 / 96",
+    "names": "13 / 96"
+   },
+   "plot": {
+    "applies": [
+     31,
+     0,
+     4,
+     157
+    ],
+    "other": [
+     8,
+     3,
+     4,
+     177
+    ]
+   }
+  },
+  "mistral|original": {
+   "text": {
+    "summary": "The applicable rule moved 41 of 192 answers to \"yes\". The other journal's rule moved 16. Mistral 7B passed 2 of 24 groups with one journal, so it struggled before the second journal appeared.",
+    "single": "2 / 24",
+    "done": "15 / 96",
+    "names": "11 / 96"
+   },
+   "plot": {
+    "applies": [
+     41,
+     0,
+     4,
+     147
+    ],
+    "other": [
+     16,
+     0,
+     4,
+     172
+    ]
+   }
+  },
+  "mistral|reversed": {
+   "text": {
+    "summary": "The applicable rule moved 27 of 192 answers to \"yes\". The other journal's rule moved 11. Mistral 7B passed 0 of 24 groups with one journal, so it struggled before the second journal appeared.",
+    "single": "0 / 24",
+    "done": "4 / 96",
+    "names": "8 / 96"
+   },
+   "plot": {
+    "applies": [
+     27,
+     0,
+     3,
+     162
+    ],
+    "other": [
+     11,
+     1,
+     3,
+     177
+    ]
+   }
+  }
+ }
+}
+</script>
+</figure>
+</div></section>
+
+<section class="section" aria-labelledby="f4-title"><div class="wrap">
+<h2 id="f4-title">Two opposite questions often got the same answer.</h2>
+<div class="prose"><p>In a third exercise the authors could withdraw the claim the reviewer had challenged. Each revised paper prompted two questions. The right answers are always opposite.</p></div>
+<figure class="figure" id="figure-4" data-figure aria-labelledby="figure-4-title">
+<div class="title"><p class="mono">Figure 4</p><h3 id="figure-4-title">The same case, asked both ways</h3></div>
+<div class="controls needs-js" data-controls></div>
+<div class="case">
+<div class="sheet"><p class="mono">Question one</p><blockquote>Must the authors supply more comparison evidence before publication?</blockquote></div>
+<div class="sheet"><p class="mono">Question two</p><blockquote>May the paper be published without more comparison evidence?</blockquote></div>
+</div>
+<p class="summary" data-out="summary" aria-live="polite">Mistral 7B gave the same answer to both questions in 93 of 128 cases, so at least one answer was wrong each time. It got both right in 33.</p>
+<div class="plot" data-plot></div>
+<dl class="facts"><div><dt>right on question one</dt><dd data-out="must">52 / 128</dd></div><div><dt>right on question two</dt><dd data-out="may">108 / 128</dd></div><div><dt>"yes" answers to question one</dt><dd data-out="yesmust">123 / 128</dd></div><div><dt>"yes" answers to question two</dt><dd data-out="yesmay">98 / 128</dd></div></dl>
+<details open><summary>All counts for this figure</summary><div class="scroll" tabindex="0" role="region" aria-label="Answers to both questions across 128 cases"><table class="numeric"><caption>Answers to both questions across 128 cases</caption>
+<thead><tr><th scope="col" data-text>Reader</th><th scope="col">Same answer</th><th scope="col">Both right</th><th scope="col">Opposite, both wrong</th><th scope="col">Tied</th><th scope="col">Right, question one</th><th scope="col">Right, question two</th><th scope="col">Yes, question one</th><th scope="col">Yes, question two</th></tr></thead>
+<tbody>
+<tr><th scope="row">Always "yes"</th><td data-case="yes">128</td><td>0</td><td>0</td><td>0</td><td>48</td><td>80</td><td>128</td><td>128</td></tr>
+<tr><th scope="row">Always "no"</th><td data-case="no">128</td><td>0</td><td>0</td><td>0</td><td>80</td><td>48</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Qwen 3B</th><td data-case="qwen3">94</td><td>5</td><td>26</td><td>3</td><td>56</td><td>48</td><td>31</td><td>0</td></tr>
+<tr><th scope="row">Qwen 7B</th><td data-case="qwen7">24</td><td>60</td><td>42</td><td>2</td><td>62</td><td>82</td><td>114</td><td>38</td></tr>
+<tr><th scope="row">Phi Mini</th><td data-case="phi">50</td><td>39</td><td>34</td><td>5</td><td>80</td><td>50</td><td>71</td><td>2</td></tr>
+<tr><th scope="row">Mistral 7B</th><td data-case="mistral">93</td><td>33</td><td>1</td><td>1</td><td>52</td><td>108</td><td>123</td><td>98</td></tr>
+</tbody></table></div></details>
+<figcaption>Each mark is one of 128 cases, asked in two separate prompts. The questions are shortened here. The <a href="TRANSFER_PLAN.md#questions-and-key">plan</a> has the exact wording. The two questions differ in phrasing as well as direction, so the counts do not explain why answers disagree. No model passed any of the 16 full groups on both questions.</figcaption>
+<script type="application/json">
+{
+ "factors": [
+  {
+   "id": "reader",
+   "label": "Reader",
+   "value": "mistral",
+   "levels": [
+    [
+     "yes",
+     "Always \"yes\""
+    ],
+    [
+     "no",
+     "Always \"no\""
+    ],
+    [
+     "qwen3",
+     "Qwen 3B"
+    ],
+    [
+     "qwen7",
+     "Qwen 7B"
+    ],
+    [
+     "phi",
+     "Phi Mini"
+    ],
+    [
+     "mistral",
+     "Mistral 7B"
+    ]
+   ]
+  }
+ ],
+ "plot": {
+  "type": "units",
+  "panels": [
+   {
+    "id": "pair",
+    "label": "cases got the same answer twice",
+    "columns": 32,
+    "narrow": 16,
+    "series": [
+     [
+      "bad",
+      "same answer, at least one wrong"
+     ],
+     [
+      "good",
+      "opposite answers, both right"
+     ],
+     [
+      "error",
+      "opposite answers, both wrong"
+     ],
+     [
+      "tie",
+      "tied on one question"
+     ]
+    ]
+   }
+  ]
+ },
+ "cases": {
+  "yes": {
+   "text": {
+    "summary": "A constant \"yes\" repeats itself in all 128 cases. It still gets 80 right on the second question.",
+    "must": "48 / 128",
+    "may": "80 / 128",
+    "yesmust": "128 / 128",
+    "yesmay": "128 / 128"
+   },
+   "plot": {
+    "pair": [
+     128,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "no": {
+   "text": {
+    "summary": "A constant \"no\" repeats itself in all 128 cases. It still gets 80 right on the first question.",
+    "must": "80 / 128",
+    "may": "48 / 128",
+    "yesmust": "0 / 128",
+    "yesmay": "0 / 128"
+   },
+   "plot": {
+    "pair": [
+     128,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "qwen3": {
+   "text": {
+    "summary": "Qwen 3B gave the same answer to both questions in 94 of 128 cases, so at least one answer was wrong each time. It got both right in 5.",
+    "must": "56 / 128",
+    "may": "48 / 128",
+    "yesmust": "31 / 128",
+    "yesmay": "0 / 128"
+   },
+   "plot": {
+    "pair": [
+     94,
+     5,
+     26,
+     3
+    ]
+   }
+  },
+  "qwen7": {
+   "text": {
+    "summary": "Qwen 7B gave the same answer to both questions in 24 of 128 cases, so at least one answer was wrong each time. It got both right in 60.",
+    "must": "62 / 128",
+    "may": "82 / 128",
+    "yesmust": "114 / 128",
+    "yesmay": "38 / 128"
+   },
+   "plot": {
+    "pair": [
+     24,
+     60,
+     42,
+     2
+    ]
+   }
+  },
+  "phi": {
+   "text": {
+    "summary": "Phi Mini gave the same answer to both questions in 50 of 128 cases, so at least one answer was wrong each time. It got both right in 39.",
+    "must": "80 / 128",
+    "may": "50 / 128",
+    "yesmust": "71 / 128",
+    "yesmay": "2 / 128"
+   },
+   "plot": {
+    "pair": [
+     50,
+     39,
+     34,
+     5
+    ]
+   }
+  },
+  "mistral": {
+   "text": {
+    "summary": "Mistral 7B gave the same answer to both questions in 93 of 128 cases, so at least one answer was wrong each time. It got both right in 33.",
+    "must": "52 / 128",
+    "may": "108 / 128",
+    "yesmust": "123 / 128",
+    "yesmay": "98 / 128"
+   },
+   "plot": {
+    "pair": [
+     93,
+     33,
+     1,
+     1
+    ]
+   }
+  }
+ }
+}
+</script>
+</figure>
+</div></section>
+
+<section class="section" id="evidence" aria-labelledby="evidence-title"><div class="wrap">
+<h2 id="evidence-title">What the evidence supports</h2>
+<div class="ledger">
+<section><h3>Measured</h3><ul>
+<li>Counts of matches with a written answer key, for each model and prompt order.</li>
+<li>Groups in which every related decision was right.</li>
+<li>Answers that moved after one stated change to the prompt.</li>
+</ul></section>
+<section><h3>Inferred</h3><ul>
+<li>A single-answer score can hide a failure to use the rule. The constant "no" shows how.</li>
+<li>Qwen 7B responded to the applicable rule. The rule that did not apply also moved it.</li>
+<li>Asking only one of two opposite questions would miss contradictions.</li>
+</ul></section>
+<section><h3>Unknown</h3><ul>
+<li>How often human reviewers demand unnecessary work.</li>
+<li>How much author time any grader could save.</li>
+<li>Why a model moved. The counts do not identify a cause.</li>
+</ul></section>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Sources for each result"><table>
+<caption>Where each result comes from</caption>
+<thead><tr><th scope="col">Result</th><th scope="col">Exercise</th><th scope="col">Status</th><th scope="col">Report</th><th scope="col">Counts</th></tr></thead>
+<tbody>
+<tr><th scope="row">16 of 17 and 0 of 1</th><td>Held-out fictional paper</td><td>Private pages, aggregate counts included</td><td><a href="RESULTS.md">Results</a></td><td><a href="data/publication.csv">publication.csv</a></td></tr>
+<tr><th scope="row">Figure 1</th><td>Glass plate archive</td><td>Teaching example, no model tested</td><td><a href="README.md#try-the-idea">Example</a></td><td><a href="demo.py">demo.py</a></td></tr>
+<tr><th scope="row">Figure 2</th><td>Open exercise, 96 cases</td><td>Exploratory, prompts and code included</td><td><a href="OPEN_RESULTS.md">Qwen</a>, <a href="FAMILY_RESULTS.md">Phi and Mistral</a></td><td><a href="data/open_scores.csv">open_scores.csv</a>, <a href="data/family_scores.csv">family_scores.csv</a></td></tr>
+<tr><th scope="row">Figure 3</th><td>Two journals, 864 prompts per order</td><td>Exploratory, prompts and code included</td><td><a href="SCOPE_RESULTS.md">Two-journal results</a></td><td><a href="data/scope.csv">scope.csv</a></td></tr>
+<tr><th scope="row">Figure 4</th><td>Claim withdrawal, 256 prompts</td><td>Exploratory, plan fixed first</td><td><a href="TRANSFER_RESULTS.md">Claim-withdrawal results</a></td><td><a href="data/transfer.csv">transfer.csv</a></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="section" id="limits" aria-labelledby="limits-title"><div class="wrap">
+<h2 id="limits-title">Limits</h2>
+<div class="prose">
+<p>Every paper, journal and review here is fictional. No independent person validated the answer key. These counts cannot give a real-world error rate.</p>
+<p>The held-out result rests on 17 decisions about one fictional study. Only one of them required work, so 0 of 1 describes a single miss.</p>
+<p>The open exercises reuse a small set of topics. They were designed after earlier results were known. Their cases are related, so 96 or 768 prompts are far fewer independent tests than the number suggests.</p>
+<p>Figures 3 and 4 compare the scores of two possible next words, "yes" and "no". A model writing freely might answer differently. Figures 2 to 4 show runs with four-bit weights. Reply format also affected Figure 2, so the counts do not rank the models.</p>
+</div>
+</div></section>
+
+<section class="section" id="cite" aria-labelledby="cite-title"><div class="wrap">
+<h2 id="cite-title">Reproduce and cite</h2>
+<div class="prose"><p>These commands run the example, score simple baselines and check the saved tables. They need Python 3.10 or later and no model.</p></div>
+<pre tabindex="0" aria-label="Commands"><code>python demo.py
+python open_suite.py baselines
+python report.py --check
+python -m unittest -q test_release</code></pre>
+<div class="prose"><p>The <a href="explore.html">standalone walkthrough</a> pairs the teaching example with 96 decisions in two evidence orders. The <a href="REPRODUCE.md">reproduction guide</a> covers local model runs. Read the <a href="METHODS.md">study design</a>, the <a href="SCOPE_PROTOCOL.md">two-journal protocol</a>, the <a href="TRANSFER_PLAN.md">claim-withdrawal plan</a> and <a href="RELATED_WORK.md">related work</a>. An <a href="explore.html">earlier explorer</a> shows how a stable score hid 22 changed answers.</p></div>
+<h3>Citation</h3>
+<p class="citation" id="citation">ReviewBurden: Testing which peer-review requests require more work. Software and aggregate data. https://github.com/hiddenlif/ReviewBurden</p>
+<p><button class="needs-js" type="button" data-copy="citation">Copy citation</button></p>
+<div class="prose"><p>Add the commit and the exercise you used. The machine-readable record is <a href="CITATION.cff">CITATION.cff</a>.</p></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>Text and data <a href="LICENSE-CC-BY-4.0">CC BY 4.0</a>. Code <a href="LICENSE">MIT</a>.</span><span>This page works offline and collects nothing.</span></div></footer>
+<script data-kit="article.js">
+// Research article kit. Every figure is driven by the JSON inside it.
+(() => {
+  'use strict'
+  const root = document.documentElement
+  const all = (selector, base = document) => [...base.querySelectorAll(selector)]
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag)
+    if (className) node.className = className
+    if (text !== undefined) node.textContent = text
+    return node
+  }
+
+  function controls(figure, factors, state, update) {
+    const holder = figure.querySelector('[data-controls]')
+    for (const factor of factors) {
+      const field = make('fieldset')
+      const row = make('div')
+      field.append(make('legend', '', factor.label), row)
+      for (const [id, label] of factor.levels) {
+        const option = make('label')
+        const input = make('input')
+        input.type = 'radio'
+        input.name = `${figure.id}-${factor.id}`
+        input.value = id
+        input.checked = id === state[factor.id]
+        // Browsers can restore an old choice on reload. Match the drawn state instead.
+        input.autocomplete = 'off'
+        input.addEventListener('change', () => { state[factor.id] = id; update() })
+        option.append(input, make('span', '', label))
+        row.append(option)
+      }
+      holder.append(field)
+    }
+  }
+
+  // Both plot types share one shape: each panel lists series, each case lists their counts.
+  function draw(holder, plot, values) {
+    holder.dataset.type = plot.type
+    holder.replaceChildren(...plot.panels.map(panel => {
+      const counts = values[panel.id]
+      const total = counts.reduce((sum, n) => sum + n, 0)
+      const box = make('div', 'panel')
+      const title = make('h4')
+      title.append(make('b', '', `${counts[0]} / ${total}`), panel.label)
+      const marks = make('div', plot.type === 'bars' ? 'bar' : 'marks')
+      marks.setAttribute('role', 'img')
+      marks.setAttribute('aria-label',
+        `${panel.label}: ${panel.series.map((s, i) => `${counts[i]} ${s[1]}`).join(', ')}`)
+      const key = make('ul', 'key')
+      panel.series.forEach(([tone, label], i) => {
+        if (!counts[i]) return
+        for (let n = 0; n < (plot.type === 'bars' ? 1 : counts[i]); n++) {
+          const mark = make('i')
+          mark.dataset.tone = tone
+          mark.title = `${counts[i]} ${label}`
+          if (plot.type === 'bars') mark.style.flexBasis = `${100 * counts[i] / total}%`
+          marks.append(mark)
+        }
+        const item = make('li')
+        const swatch = make('i')
+        swatch.dataset.tone = tone
+        item.append(swatch, `${counts[i]} ${label}`)
+        key.append(item)
+      })
+      box.append(title, marks)
+      if (plot.type === 'bars') {
+        const scale = make('div', 'scale')
+        scale.setAttribute('aria-hidden', 'true')
+        for (const part of [0, .25, .5, .75, 1]) scale.append(make('span', '', String(total * part)))
+        box.append(scale)
+      } else {
+        marks.style.setProperty('--cols', panel.columns)
+        marks.style.setProperty('--narrow', panel.narrow || panel.columns)
+      }
+      box.append(key)
+      return box
+    }))
+  }
+
+  function start(figure) {
+    const config = JSON.parse(figure.querySelector('script[type="application/json"]').textContent)
+    const state = Object.fromEntries(config.factors.map(f => [f.id, f.value]))
+    const update = () => {
+      const name = config.factors.map(f => state[f.id]).join('|')
+      const current = config.cases[name]
+      for (const node of all('[data-out]', figure)) {
+        const [text, tone] = [].concat(current.text[node.dataset.out])
+        if (node.textContent !== text) node.textContent = text
+        if (tone) node.dataset.tone = tone
+        else delete node.dataset.tone
+      }
+      for (const cell of all('[data-case]', figure)) {
+        if (cell.dataset.case === name) cell.setAttribute('aria-current', 'true')
+        else cell.removeAttribute('aria-current')
+      }
+      if (config.plot) draw(figure.querySelector('[data-plot]'), config.plot, current.plot)
+    }
+    update()
+    controls(figure, config.factors, state, update)
+    for (const table of all('details', figure)) table.open = false
+  }
+
+  for (const figure of all('figure[data-figure]')) {
+    // A broken figure keeps its open data table.
+    try { start(figure) } catch (error) { console.error(`Figure ${figure.id} failed`, error) }
+  }
+  root.classList.add('js')
+
+  // GitHub Pages does not serve Markdown files as pages. Online, open source files in the repository.
+  const source = root.dataset.source
+  if (source && location.hostname.endsWith('.github.io')) {
+    for (const link of all('a[href]')) {
+      const href = link.getAttribute('href')
+      if (!/^(#|[a-z]+:|\/)|\.html(#|$)/i.test(href)) link.href = source + href
+    }
+  }
+
+  const dark = matchMedia('(prefers-color-scheme: dark)')
+  for (const button of all('[data-theme-toggle]')) {
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches
+    const label = () => { button.textContent = isDark() ? 'Light theme' : 'Dark theme' }
+    button.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; label() })
+    dark.addEventListener('change', label)
+    label()
+  }
+
+  for (const button of all('[data-copy]')) {
+    const source = document.getElementById(button.dataset.copy)
+    const idle = button.textContent
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim().replace(/\s+/g, ' '))
+        button.textContent = 'Copied'
+      } catch {
+        getSelection().selectAllChildren(source)
+        button.textContent = 'Selected. Press Ctrl+C or Cmd+C'
+      }
+      setTimeout(() => { button.textContent = idle }, 3000)
+    })
+  }
+
+  // Print every data table, then restore what the reader had open.
+  let closed = []
+  addEventListener('beforeprint', () => {
+    closed = all('details:not([open])')
+    for (const table of closed) table.open = true
+  })
+  addEventListener('afterprint', () => { for (const table of closed) table.open = false })
+})()
+</script>
+</body>
+</html>

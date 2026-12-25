@@ -43,7 +43,7 @@ The key has 24 `yes` and 72 `no` answers for work. Finding and force each split 
 
 ## What a model receives
 
-Send each prompt as one user message in a fresh context, with no experimenter-added instructions. In our runs the native Qwen template supplied its default system message. The export holds an id and the prompt. The id is a hash of the original prompt text. The reversed condition keeps that id for pairing. It stays in the run record and is never sent to the model. Rows are sorted by id, which hides the design order.
+Send each prompt as one user message in a fresh context, with no experimenter-added instructions. During evaluation the native Qwen template supplied its default system message. The export holds an id and the prompt. The id is a hash of the original prompt text. The reversed condition keeps that id for pairing. It stays in the run record and is never sent to the model. Rows are sorted by id, which hides the design order.
 
 A reply must have exactly three lines in the order the prompt asks for, for example:
 

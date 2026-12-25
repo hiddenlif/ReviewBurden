@@ -2,7 +2,7 @@
 
 A reviewer correctly points out that a comparison is missing. If the authors drop their claim of superiority, does the journal still require them to run the comparison? Under one rule, withdrawing the claim removes the obligation. Under another, the obligation remains. If the test has already been reported, neither rule requires another one.
 
-We asked about eight fictional studies. The [plan](TRANSFER_PLAN.md), prompt and key fingerprints, scoring rules and runner were fixed before any of the four readers answered. Commit `4c3bfe03b94a` preserves those pre-run materials in the revised history. The material was designed after earlier results were known. It is an exploratory test with an open key. Each reader made 256 choices by comparing the scores of two lowercase tokens in separate prompts. The [aggregate table](data/transfer.csv) includes all cells.
+The test covers eight fictional studies. The [plan](TRANSFER_PLAN.md), prompt and key fingerprints, scoring rules and runner were fixed before any of the four readers answered. Commit `4c3bfe03b94a` preserves those pre-run materials in the revised history. The material was designed after earlier results were known. It is an exploratory test with an open key. Each reader made 256 choices by comparing the scores of two lowercase tokens in separate prompts. The [aggregate table](data/transfer.csv) includes all cells.
 
 **Only Phi passed any complete groups on the primary question, with one of 16. All four readers passed zero of 16 groups when both question wordings had to be right.** Always choosing no on the required-work question gives 80 of 128. Phi tied that score and the other readers scored lower. Always choosing yes on the publication question also gives 80 of 128. A reader that simply requires any missing comparison gets 112 of 128 decisions right on each wording and still fails every group. See the [shortcut scores](TRANSFER_PLAN.md#what-simple-readers-score).
 
@@ -56,7 +56,7 @@ Phi changed its answer correctly in 10 of 16 pivotal pairs on the required-work 
 
 Mistral matched 108 of 128 publication decisions but only 52 of 128 decisions about requiring more work. It preferred yes on 98 publication questions and 123 required-work questions. It chose the same answer for both questions on 93 cases. An evaluation that asked only about publication would miss that inconsistency.
 
-The questions differ in wording as well as polarity. They do not identify why the answers differ. The groups share eight topics, a response format and a constructed policy. These counts cannot tell us how often real reviewers overreach, how much time an author might save, or how the models would answer in free text. No independent human validated the key.
+The questions differ in wording as well as polarity. They do not identify why the answers differ. The groups share eight topics, a response format and a constructed policy. These counts cannot establish how often real reviewers overreach, how much time an author might save, or how the models would answer in free text. No independent human validated the key.
 
 ## Check the results
 

@@ -32,7 +32,7 @@ The optional runner needs a CUDA GPU with bfloat16 support. The measured setup u
 | safetensors | 0.8.0 |
 | numpy | 2.3.5 |
 
-For the NF4 runs, bitsandbytes reported loading its CUDA 12.8 binary with the CUDA 12.9 build of PyTorch. We checked that the model contained 4-bit layers. The runner uses greedy decoding and verifies the selected tokens against the output logits.
+For the NF4 runs, bitsandbytes reported loading its CUDA 12.8 binary with the CUDA 12.9 build of PyTorch. The runner verifies the presence of 4-bit layers. The runner uses greedy decoding and verifies the selected tokens against the output logits.
 
 The runner reads pinned Hugging Face snapshots from the local cache. It disables downloads and remote model code. Model weights and responses are excluded from this repository. Review each model's own terms on its model card before obtaining weights.
 
@@ -92,6 +92,21 @@ The simpler `open_suite.py score` is for outside readers supplying just IDs and 
 ## Additional two-choice checks
 
 After setting up the same environment, follow the [Work comparison](WORK_CHOICE.md), [two-journal protocol](SCOPE_PROTOCOL.md) and [claim-narrowing plan](TRANSFER_PLAN.md) for their separate commands. Each uses a new output directory. The two-journal and claim-narrowing checks need all four revisions cached. Run the preparation loop above with `("qwen3", "qwen7", "phi35", "mistral7")` if you intend to reproduce all conditions. No training or example responses are required.
+
+## Same-machine replay
+
+The offline replay used a clean checkout, the cached checkpoints and the environment above. Commit `39c65f9f6d32` in the revised history preserves the same code and data for all 26 conditions. All 9,280 records matched their original records field by field. This included prompt and input token hashes, generated replies or two-token scores, and model settings. All ten re-exported CSVs matched after line-ending normalization.
+
+| Exercise | Conditions | Records | Exported tables |
+| --- | ---: | ---: | ---: |
+| Qwen questionnaire | 6 | 576 | 3 |
+| Phi and Mistral questionnaire | 4 | 384 | 3 |
+| Comma diagnostic on the same replies | 0 | 0 | 1 |
+| Work token choices | 4 | 384 | 1 |
+| Two journals, including repeated baselines | 8 | 6,912 | 1 |
+| Claim withdrawal, including both questions | 4 | 1,024 | 1 |
+
+These are repeatability checks on the same machine. They add no independent observations, provide no external validation of the key and do not cover the private pilot. The individual records stay private.
 
 ## Interpreting the CSVs
 

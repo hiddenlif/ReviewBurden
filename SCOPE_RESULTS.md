@@ -98,4 +98,4 @@ A constant no scores 576 of 768 and passes all 96 completed-work blocks. It miss
 
 Qwen 7B in the original order passed 0 of 24 single-journal groups and 0 of 96 completed-work blocks. It got both answers right in 30 of 96 pairs where only the submitting journal changed. A deterministic reader that ignores the submitting journal cannot pass those pairs. The [matched policy changes](RELATED_WORK.md#a-competing-explanation-to-test) also show that the irrelevant rule can move decisions.
 
-The longer prompts introduce names and extra instructions together. A weak baseline limits what we can attribute to the second journal. These are related synthetic examples with a provisional key. Two token scores cannot establish what a reader would write in an actual review.
+The longer prompts introduce names and extra instructions together. A weak baseline makes it harder to isolate the effect of the second journal. These are related synthetic examples with a provisional key. Two token scores cannot establish what a reader would write in an actual review.

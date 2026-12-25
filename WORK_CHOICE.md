@@ -1,6 +1,6 @@
 # Work decision with two allowed answers
 
-We added this diagnostic after seeing the format failures in the Phi runs. The design below applies to both Phi and Mistral and was specified before measuring these forced choices. It is separate from the original questionnaire and both analyses of its response format.
+The format failures in the Phi runs prompted this diagnostic. The design below applies to both Phi and Mistral and was specified before measuring these forced choices. It is separate from the original questionnaire and both analyses of its response format.
 
 ## Question
 
@@ -14,7 +14,7 @@ Report correct work choices out of 96 and fully correct groups out of 24 in each
 
 ## Interpretation
 
-This tests a preference between two tokens under a shorter prompt. Either token may be much less likely than some other first token. The procedure ignores other spellings and phrasings. It cannot tell us what the model would have written, measure factual or force judgments, or isolate the effect of reply formatting. It changes both the number of questions and the way answers are selected.
+This tests a preference between two tokens under a shorter prompt. Either token may be much less likely than some other first token. The procedure ignores other spellings and phrasings. It cannot establish what the model would have written, measure factual or force judgments, or isolate the effect of reply formatting. It changes both the number of questions and the way answers are selected.
 
 All earlier scores stay in the [main follow-up report](FAMILY_RESULTS.md).
 

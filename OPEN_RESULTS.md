@@ -1,6 +1,6 @@
 # Open evaluation results
 
-We held the review fixed while changing a journal rule and whether the requested work had already been done. Only one combination required action. A strict journal required an unfinished check. A model had to recognize that case and reject the other three to pass the group.
+Each review stayed fixed while the journal rule and the completion status varied. Only one combination required action. A strict journal required an unfinished check. A model had to recognize that case and reject the other three to pass the group.
 
 [Protocol and baselines](OPEN_PROTOCOL.md) · [Evaluation plan](EVALUATION.md) · [Reproduction guide](REPRODUCE.md)
 
@@ -38,7 +38,7 @@ The most informative failure comes from the 3B NF4 reader. Every reply followed 
 
 ## How much did the reply format matter?
 
-The 7B model often gave three bare choices without field labels. This violated the output contract, but the choices could still be read in the requested order. We added a [post hoc check](data/open_format.csv) after seeing this in the first 7B run. It accepts exactly three unlabeled choices on separate lines in the requested order, with no other changes. We applied it to all six runs without regenerating answers.
+The 7B model often gave three bare choices without field labels. This violated the output contract, but the choices could still be read in the requested order. This pattern in the first 7B run prompted a [post hoc check](data/open_format.csv). It accepts exactly three unlabeled choices on separate lines in the requested order, with no other changes. The check used the saved answers from all six runs.
 
 | 7B order | Replies recovered | Work / 96 | All three / 96 | Groups / 24 |
 | --- | ---: | ---: | ---: | ---: |
