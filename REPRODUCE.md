@@ -11,6 +11,7 @@ From the repository root, use Python 3.10 or newer. No packages or network acces
 ```sh
 python -m unittest -q
 python report.py --check
+python scope_report.py --check
 python open_suite.py baselines
 ```
 
@@ -90,7 +91,7 @@ The simpler `open_suite.py score` is for outside readers supplying just IDs and 
 
 ## Additional two-choice checks
 
-After setting up the same environment, follow the [Work comparison](WORK_CHOICE.md), [two-journal protocol](SCOPE_PROTOCOL.md) and [claim-narrowing plan](TRANSFER_PLAN.md) for their separate commands. Each uses a new output directory. No training or example responses are required.
+After setting up the same environment, follow the [Work comparison](WORK_CHOICE.md), [two-journal protocol](SCOPE_PROTOCOL.md) and [claim-narrowing plan](TRANSFER_PLAN.md) for their separate commands. Each uses a new output directory. The two-journal and claim-narrowing checks need all four revisions cached. Run the preparation loop above with `("qwen3", "qwen7", "phi35", "mistral7")` if you intend to reproduce all conditions. No training or example responses are required.
 
 ## Interpreting the CSVs
 

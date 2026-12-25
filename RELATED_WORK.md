@@ -26,7 +26,7 @@ The held-out study gives a similar warning. One model matched 16 of 17 publicati
 
 High agreement on one side of a contrast does not show understanding. A failure may come from misreading the page or breaking the reply format. Changing the question order also changed our scores. [Sclar et al. (2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html) show that formatting choices can affect evaluations that include worked examples. Their result is a reason to vary presentation. It does not explain our question-order effect.
 
-Nor can we infer lost time. [Wallach et al. (2018)](https://link.springer.com/article/10.1186/s41073-017-0045-8) surveyed biomedical authors, who reported a median of five months from first submission to acceptance. Only 21% responded. Elapsed time does not isolate unwarranted requests.
+Nor can we infer lost time. [Wallach et al. (2018)](https://link.springer.com/article/10.1186/s41073-017-0045-8) surveyed corresponding authors of clinical studies. Only 21% completed the survey. Among the 212 who could give approximate dates, the median interval from first submission to acceptance was five months. Elapsed time does not isolate unwarranted requests.
 
 The [new open prompts](OPEN_PROTOCOL.md) are separate from the held-out decisions. The answer rule ships with them and their role is exploratory. Success on them could not reverse the held-out result, where neither model met the criteria fixed in advance.
 

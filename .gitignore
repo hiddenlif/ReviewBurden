@@ -64,3 +64,5 @@
 !/test_transfer.py
 !/test_transfer_run.py
 !/TRANSFER_PLAN.md
+!/data/transfer.csv
+!/TRANSFER_RESULTS.md

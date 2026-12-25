@@ -69,6 +69,50 @@ class TableChecks(unittest.TestCase):
             (label(r), r["order"].title(), *fields(r, "primary_work_quartets work_all " + WORK + " ties"))
             for r in rows("work_choice")])
 
+    def test_transfer_results(self):
+        import run_open
+        import transfer
+
+        labels = {run_open.MODELS[key][0]: name for key, name in [
+            ("qwen3", "Qwen 3B"), ("qwen7", "Qwen 7B"),
+            ("phi35", "Phi Mini"), ("mistral7", "Mistral 7B")]}
+        records = rows("transfer")
+        self.assertCountEqual([r["model"] for r in records], labels.keys())
+        for row in records:
+            self.assertEqual(set(row), {"model", *transfer.SIZES})
+            n = {k: int(row[k]) for k in transfer.SIZES}
+            for k, limit in transfer.SIZES.items():
+                self.assertTrue(0 <= n[k] <= limit, k)
+            for q in ("must", "may"):
+                self.assertEqual(16, sum(n["pivotal_" + q + suffix] for suffix in
+                                         ("", "_tied", "_reversed", "_unchanged")))
+                self.assertLessEqual(n["right_" + q] + n["ties_" + q], 128)
+            self.assertLessEqual(n["same_answer_to_both"] + n["right_joint"], 128)
+            for measure, limit in [("groups", 16), ("pivotal", 16), ("required_control", 16),
+                                   ("completed_control", 16), ("right", 128)]:
+                a, b, both = [n[measure + "_" + v] for v in transfer.VIEWS]
+                self.assertTrue(a + b - limit <= both <= min(a, b))
+            for view in transfer.VIEWS:
+                group = "groups_" + view
+                self.assertEqual(n[group], n[group + "_demand"] + n[group + "_suggestion"])
+                self.assertEqual(n["right_" + view],
+                                 sum(v for key, v in n.items() if key.startswith("right_" + view + "_")))
+                self.assertLessEqual(8 * n[group], n["right_" + view])
+                self.assertGreaterEqual(n[group], n["right_" + view] - 112)
+                for control in ("pivotal_", "required_control_", "completed_control_"):
+                    self.assertLessEqual(n[group], n[control + view])
+            self.assertEqual(n["groups_must"], sum(n["groups_must_" + t.name] for t in transfer.TOPICS))
+        columns = (
+            "groups_must groups_may groups_joint right_must right_may right_joint",
+            "pivotal_must pivotal_must_unchanged pivotal_must_reversed pivotal_must_tied required_control_must completed_control_must",
+            "pivotal_joint required_control_joint completed_control_joint same_answer_to_both",
+            "force_changed_must force_changed_may ties_must ties_may",
+        )
+        displayed = list(tables("TRANSFER_RESULTS.md"))
+        self.assertEqual(len(columns), len(displayed))
+        for table, keys in zip(displayed, columns):
+            self.assertCountEqual(table, [(labels[r["model"]], *fields(r, keys)) for r in records])
+
     def test_walkthrough_pairs(self):
         text = (ROOT / "explore.html").read_text(encoding="utf-8")
         pairs, = [r for r in rows("family_order") if r["model"].startswith("mistralai/")]

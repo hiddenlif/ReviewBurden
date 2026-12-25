@@ -57,6 +57,10 @@ We repeated the exercise with [Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md). 
 
 We held the paper fixed and changed one of two journal rules. With the check missing, Qwen 7B in the original order changed from no to yes in **97 of 192** pairs when the applicable rule tightened and **29 of 192** when the other journal's rule tightened. Each comparison included 13 tied pairs. None of the four readers got a full set right across both journal names and positions in either order. The [two-journal results](SCOPE_RESULTS.md) include the single-journal baseline and completed-work controls. See the [interpretation](RELATED_WORK.md#a-competing-explanation-to-test).
 
+### Can the authors fix the claim instead?
+
+In eight new studies we asked whether authors still needed a comparison after withdrawing a claim of superiority. We also asked whether publication was permitted without further evidence. Phi passed one of 16 groups on the first question. The other three models passed none. **No model passed a group on both questions.** Mistral gave the same answer to the two opposite questions in 93 of 128 cases. See the [claim-withdrawal results](TRANSFER_RESULTS.md) and [plan fixed before the run](TRANSFER_PLAN.md).
+
 ## What can be reproduced
 
 Run `python report.py` to rebuild [RESULTS.md](RESULTS.md) from five aggregate CSVs. The policy table is computed from frequencies of joint outcomes, so anyone can check how often both controls passed together. The other tables summarize exported counts.
