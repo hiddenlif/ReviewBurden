@@ -37,4 +37,4 @@ python work_choice.py aggregate "$choice"/*.jsonl > "$choice/work_choice.csv"
 diff -u data/work_choice.csv "$choice/work_choice.csv"
 ```
 
-The [saved table](data/work_choice.csv) reports one row per model and order. Each work cell contains 24 decisions. Groups count only when the whole set of four choices is right.
+The [saved table](data/work_choice.csv) reports one row per model and order. Each work cell contains 24 decisions. Groups count only when the whole set of four choices is right. The four tie columns distinguish an exact tie from a wrong choice. For instance, on the strict policy with work already supplied, subtract both correct answers and ties from 24 to recover the number of unnecessary demands.

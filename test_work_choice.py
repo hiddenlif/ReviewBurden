@@ -53,6 +53,9 @@ def records(alias, order, reader=perfect):
 
 class Files(unittest.TestCase):
     def setUp(self):
+        pins = mock.patch.dict(run_open.CHOICE_IDS, {m: (YES, NO) for m in work_choice.READERS})
+        pins.start()
+        self.addCleanup(pins.stop)
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
@@ -266,6 +269,8 @@ class Reading(Files):
             "NaN": first(yes_logit=float("nan")),
             "infinite": first(no_logit=float("inf")),
             "token changes": first(yes_id=8),
+            "all ids swapped": [{**row, "yes_id": NO, "no_id": YES} for row in good],
+            "unknown tokens": [{**row, "yes_id": 1, "no_id": 2} for row in good],
             "same tokens": [{**row, "yes_id": NO} for row in good],
             "text tokens": [{**row, "yes_id": "7"} for row in good],
             "one run setting": first(run={**good[0]["run"], "gpu": "other"}),

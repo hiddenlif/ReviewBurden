@@ -16,6 +16,9 @@ MODELS = {
     "phi35": ("microsoft/Phi-3.5-mini-instruct", "2fe192450127e6a83f7441aef6e3ca586c338b77"),
     "mistral7": ("mistralai/Mistral-7B-Instruct-v0.3", "c170c708c41dac9275d15a8fff4eca08d52bab71"),
 }
+# Isolated lowercase yes and no, encoded without special tokens.
+CHOICE_IDS = {"qwen3": (9693, 2152), "qwen7": (9693, 2152),
+              "phi35": (4874, 694), "mistral7": (5849, 1476)}
 LIMIT = 32
 ROOT = Path(__file__).resolve().parent
 
@@ -31,6 +34,13 @@ def output_file(path):
     if path.exists():
         raise FileExistsError(path)
     return path
+
+
+def new_output(path):
+    try:
+        return output_file(path)
+    except FileExistsError as error:
+        raise argparse.ArgumentTypeError(f"File already exists: {path}") from error
 
 
 def setup(name, precision):
@@ -99,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=MODELS)
     parser.add_argument("order", choices=("original", "reversed"))
-    parser.add_argument("output", type=output_file)
+    parser.add_argument("output", type=new_output)
     parser.add_argument("--precision", choices=("nf4", "bf16"), default="nf4")
     args = parser.parse_args()
     rows = [(i, stimulus(p, args.order)) for i, p, _ in open_suite.build()]

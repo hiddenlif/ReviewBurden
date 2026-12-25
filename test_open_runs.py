@@ -188,6 +188,11 @@ class FollowupCounts(SavedCounts):
                 self.assertTrue(0 <= int(row["ties"]) <= 96 - sum(cells))
                 self.assertTrue(int(row["strict_missing_right"]) <= int(row["said_yes"])
                                 <= 96 - int(row["ties"]))
+                names = ["narrow_missing", "narrow_supplied", "strict_supplied"]
+                ties = sum(int(row[k + "_ties"]) for k in names)
+                self.assertEqual(ties + int(row["strict_missing_ties"]), int(row["ties"]))
+                false_yes = 72 - sum(int(row[k + "_right"]) for k in names) - ties
+                self.assertEqual(false_yes + int(row["strict_missing_right"]), int(row["said_yes"]))
         self.assertFalse(conditions)
 
     def test_comma_counts(self):

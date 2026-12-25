@@ -53,6 +53,10 @@ Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 g
 
 We repeated the exercise with [Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md). Mistral matched 68 of 96 individual work decisions in each order, yet changed 22 answers when we rearranged the evidence. It passed four of 24 complete groups in one order and five in the other. Phi never followed the full response format. We examined that failure separately and ran a [two-choice test](WORK_CHOICE.md) on both models.
 
+### Does the right journal matter?
+
+We held the paper fixed and changed one of two journal rules. With the check missing, Qwen 7B in the original order changed from no to yes in **97 of 192** pairs when the applicable rule tightened and **29 of 192** when the other journal's rule tightened. Each comparison included 13 tied pairs. None of the four readers got a full set right across both journal names and positions in either order. The [two-journal results](SCOPE_RESULTS.md) include the single-journal baseline and completed-work controls. See the [interpretation](RELATED_WORK.md#a-competing-explanation-to-test).
+
 ## What can be reproduced
 
 Run `python report.py` to rebuild [RESULTS.md](RESULTS.md) from five aggregate CSVs. The policy table is computed from frequencies of joint outcomes, so anyone can check how often both controls passed together. The other tables summarize exported counts.
@@ -61,7 +65,7 @@ The original evaluation pages, answer keys, raw replies and run environment rema
 
 ## Scope
 
-The original readers share a model family. The open exercise now covers three families. The manuscripts are fictional and the answer key has no independent human validation. No human review time or labor savings were measured. The follow-ups reuse development material and cannot establish general performance on scientific peer review.
+The original readers share a model family. The open exercise now covers three families. The manuscripts are fictional and the answer key has no independent human validation. No human review time or labor savings were measured. The follow-ups use synthetic development material and cannot establish general performance on scientific peer review.
 
 ## License and citation
 

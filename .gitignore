@@ -51,3 +51,16 @@
 !/test_release.py
 !/explore.html
 !/test_logs.py
+!/scope_cases.py
+!/scope_run.py
+!/scope_report.py
+!/test_scope_cases.py
+!/test_scope_run.py
+!/SCOPE_PROTOCOL.md
+!/SCOPE_RESULTS.md
+!/data/scope.csv
+!/transfer.py
+!/transfer_run.py
+!/test_transfer.py
+!/test_transfer_run.py
+!/TRANSFER_PLAN.md

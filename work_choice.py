@@ -32,7 +32,8 @@ ANSWERS = ("yes", "no")
 CELLS = [(policy, status) for policy in suite.POLICIES for status in suite.STATUSES]
 FIELDNAMES = ("model", "precision", "order", "work_all",
               *(f"{policy}_{status}_right" for policy, status in CELLS),
-              "primary_work_quartets", "ties", "said_yes")
+              "primary_work_quartets", "ties", "said_yes",
+              *(f"{policy}_{status}_ties" for policy, status in CELLS))
 ROW_KEYS = {"id", "prompt_sha256", "input_ids_sha256", "yes_id", "no_id", "yes_logit",
             "no_logit", "run"}
 
@@ -95,6 +96,8 @@ def run(alias, order, output):
     rows = build(order)
     torch, tokenizer, model, meta = run_open.setup(alias, PRECISION)
     yes_id, no_id = candidates(tokenizer)
+    if (yes_id, no_id) != run_open.CHOICE_IDS[alias]:
+        raise ValueError("Unexpected answer tokenization")
     info = dict(experiment=VERSION, suite=suite.VERSION, checkpoint=checkpoint,
                 revision=revision, precision=PRECISION, order=order, **meta)
     print(json.dumps(info, sort_keys=True), flush=True)
@@ -133,7 +136,7 @@ def read_run(path):
             or not info.get("layers_nf4")):
         raise ValueError("Unknown run settings")
     tokens = (rows[0]["yes_id"], rows[0]["no_id"])
-    if any(type(token) is not int or token < 0 for token in tokens) or tokens[0] == tokens[1]:
+    if any(type(token) is not int or token < 0 for token in tokens) or tokens != run_open.CHOICE_IDS[alias]:
         raise ValueError("Invalid answer tokens")
     answers = {}
     for (uid, prompt, _), row in zip(build(order), rows):
@@ -168,7 +171,9 @@ def load_grid(paths):
 def summary(alias, order, answers):
     """Counts for one condition. A tie is a miss and stays in every denominator."""
     cells, groups = dict.fromkeys(CELLS, 0), {}
+    ties = dict.fromkeys(CELLS, 0)
     for uid, _, case in suite.build():
+        ties[case.policy, case.status] += answers[uid] is None
         right = answers[uid] == suite.expected(case)["Work"]
         cells[case.policy, case.status] += right
         groups.setdefault(case.quartet, []).append(right)
@@ -177,7 +182,8 @@ def summary(alias, order, answers):
                 work_all=sum(cells.values()),
                 **{f"{policy}_{status}_right": n for (policy, status), n in cells.items()},
                 primary_work_quartets=sum(map(all, groups.values())),
-                ties=given.count(None), said_yes=given.count("yes"))
+                ties=given.count(None), said_yes=given.count("yes"),
+                **{f"{policy}_{status}_ties": n for (policy, status), n in ties.items()})
 
 
 def main(argv=None):
@@ -186,7 +192,7 @@ def main(argv=None):
     runner = commands.add_parser("run", help="measure one condition on a local GPU")
     runner.add_argument("model", choices=READERS)
     runner.add_argument("order", choices=ORDERS)
-    runner.add_argument("output", type=run_open.output_file)
+    runner.add_argument("output", type=run_open.new_output)
     counter = commands.add_parser("aggregate", help="print counts from all four runs")
     counter.add_argument("files", nargs=4, type=Path)
     args = parser.parse_args(argv)

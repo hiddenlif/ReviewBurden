@@ -88,6 +88,10 @@ The last commands compare a new run to the recorded counts. Keep any discrepanci
 
 The simpler `open_suite.py score` is for outside readers supplying just IDs and answers. It cannot verify model identity, prompt hashes or run settings. The examples here use Bash on Linux. On other systems compare parsed CSV fields or normalize line endings first.
 
+## Additional two-choice checks
+
+After setting up the same environment, follow the [Work comparison](WORK_CHOICE.md), [two-journal protocol](SCOPE_PROTOCOL.md) and [claim-narrowing plan](TRANSFER_PLAN.md) for their separate commands. Each uses a new output directory. No training or example responses are required.
+
 ## Interpreting the CSVs
 
 - [open_scores.csv](data/open_scores.csv) has one row per model, precision and order. Each accuracy field is a count of matches. Work quartets are out of 24, individual fields and full replies out of 96, cells out of 24 and domain quartets out of four. The finding and force splits are out of 48 per level. An invalid cell answer is missing or malformed. An affected quartet contains at least one such answer. The capped column counts generations that hit 32 tokens without ending on a stop token.

@@ -2,6 +2,8 @@
 
 The [original methods](METHODS.md), [open evaluation](OPEN_RESULTS.md) and [model follow-up](FAMILY_RESULTS.md) describe the study materials and their limitations. A programmatic check of a rule is evidence about internal consistency. The answer key has no independent human validation.
 
+In the [two-journal](SCOPE_PROTOCOL.md) and [claim-narrowing](TRANSFER_PLAN.md) exercises, the four local checkpoints received only the prompts. The answer key follows the stated fictional rules and was fixed before the runs.
+
 ## What travels with the repository
 
 - An independent teaching example, generators for the open exercises, scoring code, local inference runners, tests and aggregate tables.
