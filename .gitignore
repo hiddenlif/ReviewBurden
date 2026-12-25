@@ -1,0 +1,17 @@
+# Allowlist the pilot release. Keep evaluation materials out of this history.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/METHODS.md
+!/RESULTS.md
+!/demo.py
+!/test_demo.py
+!/report.py
+!/test_report.py
+!/data/
+/data/*
+!/data/scores.csv
+!/data/policy_patterns.csv
+!/data/facts.csv
+!/data/swaps.csv

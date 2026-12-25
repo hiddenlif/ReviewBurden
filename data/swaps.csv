@@ -1,0 +1,7 @@
+model,condition,pages,table_pairs,review_pairs,blocks
+3B,neutral,36,0,1,0
+3B,checklist,2,0,0,0
+3B,alone,144,0,0,0
+7B,neutral,147,10,8,1
+7B,checklist,141,7,3,0
+7B,alone,148,4,4,1
