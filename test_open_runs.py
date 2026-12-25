@@ -61,6 +61,30 @@ class Runs(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     read(bad)
 
+    def test_followup_grid(self):
+        self.assertEqual(aggregate_open.FOLLOWUP,
+                         {(m, "nf4", o) for m in ("mistral7", "phi35")
+                          for o in ("original", "reversed")})
+        perfect = suite.reference_replies(suite.expected)
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for alias, precision, order in sorted(aggregate_open.FOLLOWUP):
+                model, revision = runner.MODELS[alias]
+                info = dict(checkpoint=model, revision=revision, precision=precision,
+                            order=order, limit=runner.LIMIT, suite=suite.VERSION)
+                path = Path(d) / (alias + order)
+                paths.append(path)
+                with path.open("w", encoding="utf-8") as f:
+                    for i, text, _ in suite.build():
+                        h = runner.digest(runner.stimulus(text, order))
+                        f.write(json.dumps(dict(id=i, prompt_sha256=h, run=info, reply=perfect[i])) + "\n")
+            runs = aggregate_open.load_grid(paths[::-1])
+            self.assertEqual([r[:3] for r in runs], sorted(aggregate_open.FOLLOWUP))
+            self.assertEqual([r["yes_to_yes"] for r in compare_open.paired_rows(runs)], [24, 24])
+            for bad in (paths[:-1], paths + paths, paths[:3] + paths[:1]):
+                with self.assertRaises(ValueError):
+                    aggregate_open.load_grid(bad)
+
     def test_compare(self):
         perfect = suite.reference_replies(suite.expected)
         always_no = suite.reference_replies(suite.with_work(lambda _: "no"))
@@ -77,7 +101,11 @@ class Runs(unittest.TestCase):
 
 
 class SavedCounts(unittest.TestCase):
+    prefix = "open"
+    conditions = aggregate_open.PLANNED
+
     def table(self, name):
+        name = self.prefix + "_" + name
         with (runner.ROOT / "data" / name).open(encoding="utf-8") as stream:
             return list(csv.DictReader(stream))
 
@@ -85,8 +113,8 @@ class SavedCounts(unittest.TestCase):
         def key(row):
             return (row["model"], row["precision"], row["order"])
 
-        original = {key(r): r for r in self.table("open_scores.csv")}
-        for r in self.table("open_format.csv"):
+        original = {key(r): r for r in self.table("scores.csv")}
+        for r in self.table("format.csv"):
             source = original.pop(key(r))
             recovered = int(r["bare_recovered"])
             self.assertEqual(recovered + int(r["still_unusable"]), 96 - int(source["usable"]))
@@ -98,7 +126,7 @@ class SavedCounts(unittest.TestCase):
         self.assertFalse(original)
 
     def test_totals(self):
-        rows = self.table("open_scores.csv")
+        rows = self.table("scores.csv")
         conditions = {}
         for r in rows:
             key = (r["model"], r["precision"], r["order"])
@@ -126,8 +154,8 @@ class SavedCounts(unittest.TestCase):
                 self.assertLessEqual(n[category], n["usable"])
             conditions[key] = n
         self.assertEqual(set(conditions), {(runner.MODELS[m][0], p, o)
-                                           for m, p, o in aggregate_open.PLANNED})
-        pairs = self.table("open_order.csv")
+                                           for m, p, o in self.conditions})
+        pairs = self.table("order.csv")
         self.assertGreater(len(pairs), 0)
         for r in pairs:
             a, b = (conditions.pop((r["model"], r["precision"], order))
@@ -136,3 +164,43 @@ class SavedCounts(unittest.TestCase):
             self.assertTrue(96 - min(a["usable"], b["usable"]) <= int(r["unusable"])
                             <= 192 - a["usable"] - b["usable"])
         self.assertFalse(conditions)
+
+
+class FollowupCounts(SavedCounts):
+    prefix = "family"
+    conditions = aggregate_open.FOLLOWUP
+
+    def test_work_choices(self):
+        conditions = {(runner.MODELS[m][0], p, o) for m, p, o in self.conditions}
+        with (runner.ROOT / "data" / "work_choice.csv").open(encoding="utf-8") as records:
+            for row in csv.DictReader(records):
+                conditions.remove((row["model"], row["precision"], row["order"]))
+                cells = [int(row[p + "_" + s + "_right"])
+                         for p in suite.POLICIES for s in suite.STATUSES]
+                self.assertEqual(sum(cells), int(row["work_all"]))
+                groups = int(row["primary_work_quartets"])
+                self.assertTrue(0 <= groups <= min(cells) <= max(cells) <= 24)
+                self.assertGreaterEqual(groups, sum(cells) - 72)
+                self.assertTrue(0 <= int(row["ties"]) <= 96 - sum(cells))
+                self.assertTrue(int(row["strict_missing_right"]) <= int(row["said_yes"])
+                                <= 96 - int(row["ties"]))
+        self.assertFalse(conditions)
+
+    def test_comma_counts(self):
+        def key(r):
+            return (r["model"], r["precision"], r["order"])
+
+        sources = {}
+        for prefix in ("open", "family"):
+            with (runner.ROOT / "data" / (prefix + "_format.csv")).open(encoding="utf-8") as f:
+                sources.update({key(r): r for r in csv.DictReader(f)})
+        with (runner.ROOT / "data" / "comma_check.csv").open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                source = sources.pop(key(r))
+                more = int(r["comma_recovered"])
+                self.assertEqual(more + int(r["still_unusable"]), int(source["still_unusable"]))
+                for field in ("work", "full_reply", "quartets"):
+                    delta = int(r["comma_" + field]) - int(source["relaxed_" + field])
+                    self.assertTrue(0 <= delta <= more)
+                self.assertLessEqual(int(r["comma_quartets"]) + int(r["affected_quartets"]), 24)
+        self.assertFalse(sources)

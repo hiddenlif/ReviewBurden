@@ -1,0 +1,5 @@
+model,precision,order,work_all,narrow_missing_right,narrow_supplied_right,strict_missing_right,strict_supplied_right,primary_work_quartets,ties,said_yes
+mistralai/Mistral-7B-Instruct-v0.3,nf4,original,41,8,7,24,2,2,1,78
+mistralai/Mistral-7B-Instruct-v0.3,nf4,reversed,36,4,8,24,0,0,1,83
+microsoft/Phi-3.5-mini-instruct,nf4,original,35,5,6,24,0,0,4,81
+microsoft/Phi-3.5-mini-instruct,nf4,reversed,40,8,8,24,0,0,1,79

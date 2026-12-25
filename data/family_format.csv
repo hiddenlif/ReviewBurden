@@ -1,0 +1,5 @@
+model,precision,order,bare_recovered,still_unusable,strict_work,relaxed_work,strict_full_reply,relaxed_full_reply,strict_quartets,relaxed_quartets
+mistralai/Mistral-7B-Instruct-v0.3,nf4,original,0,0,68,68,21,21,4,4
+mistralai/Mistral-7B-Instruct-v0.3,nf4,reversed,0,0,68,68,21,21,5,5
+microsoft/Phi-3.5-mini-instruct,nf4,original,0,96,0,0,0,0,0,0
+microsoft/Phi-3.5-mini-instruct,nf4,reversed,0,96,0,0,0,0,0,0

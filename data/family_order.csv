@@ -1,0 +1,3 @@
+model,precision,yes_to_yes,no_to_no,yes_to_no,no_to_yes,unusable
+mistralai/Mistral-7B-Instruct-v0.3,nf4,33,41,9,13,0
+microsoft/Phi-3.5-mini-instruct,nf4,0,0,0,0,96

@@ -1,7 +1,7 @@
 """Post hoc check: how much do missing answer labels change the open-suite scores?
 
 This analysis was added after the first 7B condition returned many replies with the three
-answers but no labels. It was not planned before the run. The strict score stays primary.
+answers but no labels. It was planned only for the later Phi and Mistral follow-up. The strict score stays primary.
 
 A reply that fails the strict format is recovered only when it holds exactly three bare answer
 words, one per line, in the order the prompt asked for. Case must match exactly. Whitespace
@@ -67,8 +67,10 @@ def summary(alias, precision, order, replies):
 def main():
     parser = argparse.ArgumentParser(
         description="Post hoc check of unlabeled answers. The strict score stays primary.")
-    parser.add_argument("files", nargs=6, type=Path, help="all six completed run files")
+    parser.add_argument("files", nargs="+", type=Path, help="six original or four follow-up files")
     args = parser.parse_args()
+    if len(args.files) not in (4, 6):
+        parser.error("expected six original files or four follow-up files")
     from aggregate_open import load_grid
 
     rows = [summary(*run) for run in load_grid(args.files)]

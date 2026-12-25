@@ -165,7 +165,7 @@ class CommandLine(unittest.TestCase):
         self.assertNotIn(secret, text)
         self.assertFalse(any(uid in text for uid in CASES))
 
-    def test_needs_exactly_six_paths(self):
+    def test_rejects_invalid_grid_sizes(self):
         for count in (0, 5, 7):
             with self.subTest(count=count), self.assertRaises(SystemExit):
                 self.run_main(["x"] * count, [])

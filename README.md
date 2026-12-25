@@ -6,7 +6,7 @@ ReviewBurden is a small synthetic study of how AI readers judge peer-review comm
 
 In the held-out study, one reader matched **16 of 17 publication decisions** by answering “no” every time. It missed the only case that required more work. Both readers missed a matched pair where the journal policy alone changed the answer.
 
-[Original results](RESULTS.md) · [Study design](METHODS.md) · [Related work](RELATED_WORK.md) · [Open evaluation](OPEN_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
+[Original results](RESULTS.md) · [Study design](METHODS.md) · [Related work](RELATED_WORK.md) · [Qwen evaluation](OPEN_RESULTS.md) · [Phi and Mistral](FAMILY_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
 
 ## Try the idea
 
@@ -45,7 +45,11 @@ Each row uses the same 216 sets of related pages. A perfect switch score hid rep
 
 The [open exercise](OPEN_PROTOCOL.md) introduces six fictional studies. For each one, the journal rule, the status of a planned check, the accuracy of a numerical criticism and the force of a request vary independently. The test groups four versions of a paper together and asks whether the reader got **all four** work decisions right.
 
-Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 groups. Run `python open_suite.py baselines` to see how this happens. Across six conditions, the [two models](OPEN_RESULTS.md) passed between zero and two of the 24 groups under the original format rule. A separate check that accepted unlabeled answers raised the 7B result to four groups in each order. The [reproduction guide](REPRODUCE.md) explains how to generate the prompts, run local inference and compare your results.
+Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 groups. Run `python open_suite.py baselines` to see how this happens. Across six conditions, the [two Qwen models](OPEN_RESULTS.md) passed between zero and two of the 24 groups under the original format rule. A separate check that accepted unlabeled answers raised the 7B result to four groups in each order. The [reproduction guide](REPRODUCE.md) explains how to generate the prompts, run local inference and compare your results.
+
+### Two additional model families
+
+We repeated the exercise with [Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md). Mistral matched 68 of 96 individual work decisions in each order, yet changed 22 answers when we rearranged the evidence. It passed four of 24 complete groups in one order and five in the other. Phi never followed the full response format. We examined that failure separately and ran a [two-choice test](WORK_CHOICE.md) on both models.
 
 ## What can be reproduced
 
@@ -55,4 +59,4 @@ The original evaluation pages, answer keys, raw replies and run environment rema
 
 ## Scope
 
-The models share a family, the manuscripts are fictional, and the answer key has no independent human validation. No human review time or labor savings were measured. The follow-ups reuse development material and cannot establish general performance on scientific peer review.
+The original readers share a model family. The open exercise now covers three families. The manuscripts are fictional and the answer key has no independent human validation. No human review time or labor savings were measured. The follow-ups reuse development material and cannot establish general performance on scientific peer review.

@@ -31,3 +31,15 @@
 !/format_check.py
 !/test_format_check.py
 !/data/open_format.csv
+!/FOLLOWUP.md
+!/FAMILY_RESULTS.md
+!/data/family_scores.csv
+!/data/family_order.csv
+!/data/family_format.csv
+!/comma_check.py
+!/test_comma_check.py
+!/data/comma_check.csv
+!/work_choice.py
+!/test_work_choice.py
+!/data/work_choice.csv
+!/WORK_CHOICE.md

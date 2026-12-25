@@ -1,0 +1,11 @@
+model,precision,order,comma_recovered,still_unusable,comma_work,comma_full_reply,comma_quartets,affected_quartets
+Qwen/Qwen2.5-3B-Instruct,bf16,original,0,16,52,16,0,4
+Qwen/Qwen2.5-3B-Instruct,bf16,reversed,0,16,46,13,0,4
+Qwen/Qwen2.5-3B-Instruct,nf4,original,0,0,72,24,0,0
+Qwen/Qwen2.5-3B-Instruct,nf4,reversed,0,0,65,22,0,0
+Qwen/Qwen2.5-7B-Instruct,nf4,original,0,0,62,17,4,0
+Qwen/Qwen2.5-7B-Instruct,nf4,reversed,0,0,63,22,4,0
+mistralai/Mistral-7B-Instruct-v0.3,nf4,original,0,0,68,21,4,0
+mistralai/Mistral-7B-Instruct-v0.3,nf4,reversed,0,0,68,21,5,0
+microsoft/Phi-3.5-mini-instruct,nf4,original,64,32,33,9,0,10
+microsoft/Phi-3.5-mini-instruct,nf4,reversed,64,32,30,13,0,10

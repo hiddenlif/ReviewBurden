@@ -14,10 +14,15 @@ PLANNED = {(model, precision, order)
            for order in ("original", "reversed")}
 
 
+FOLLOWUP = {(model, "nf4", order) for model in ("phi35", "mistral7")
+            for order in ("original", "reversed")}
+
+
 def load_grid(files):
     runs = [read_run(p) for p in files]
-    if len(runs) != len(PLANNED) or {r[:3] for r in runs} != PLANNED:
-        raise ValueError("Expected each of the six planned conditions exactly once")
+    conditions = {r[:3] for r in runs}
+    if len(conditions) != len(runs) or conditions not in (PLANNED, FOLLOWUP):
+        raise ValueError("Supply either all six original runs or all four follow-up runs exactly once")
     return sorted(runs)
 
 

@@ -1,5 +1,7 @@
 # Reproducing the open evaluation
 
+These instructions cover the original Qwen runs. The [Phi and Mistral follow-up](FOLLOWUP.md) uses the same environment and a separate set of output files.
+
 [Protocol](OPEN_PROTOCOL.md) · [Run design](EVALUATION.md) · [Observed results](OPEN_RESULTS.md)
 
 ## Check the repository without models
@@ -44,9 +46,13 @@ Here the numbers in the aliases refer to model size. Both checkpoints are from Q
 python - <<'PY'
 from huggingface_hub import snapshot_download
 from run_open import MODELS
-for model, revision in MODELS.values():
+# To prepare only the follow-up, use ("phi35", "mistral7") here.
+for alias in ("qwen3", "qwen7"):
+    model, revision = MODELS[alias]
     snapshot_download(model, revision=revision, allow_patterns=[
-        "*.safetensors", "*.json", "merges.txt", "chat_template.jinja"
+        "model-*.safetensors", "model.safetensors.index.json", "config.json",
+        "generation_config.json", "tokenizer.json", "tokenizer.model", "tokenizer_config.json",
+        "special_tokens_map.json", "added_tokens.json", "vocab.json", "merges.txt", "chat_template.jinja"
     ])
 PY
 ```
@@ -78,7 +84,7 @@ diff -u data/open_order.csv "$out/open_order.csv"
 diff -u data/open_format.csv "$out/open_format.csv"
 ```
 
-The last commands compare a new run to the recorded counts. Keep any discrepancies and inspect the per-condition detail before interpreting them. The CSV exporters require the six planned conditions and check IDs, run settings and prompt hashes. Their inputs are local records, not authenticated transcripts. For a partial run, use `open_suite.py score` to count missing responses. Keep any new attempts in separate files.
+The last commands compare a new run to the recorded counts. Keep any discrepancies and inspect the per-condition detail before interpreting them. The CSV exporters require a complete set of six original or four follow-up conditions and check IDs, run settings and prompt hashes. Their inputs are local records, not authenticated transcripts. For a partial run, use `open_suite.py score` to count missing responses. Keep any new attempts in separate files.
 
 ## Interpreting the CSVs
 
