@@ -112,7 +112,9 @@ def render(path):
     table("Two-journal checks",
           "The first three columns count individual responses. The last two show "
           "how often changing just one policy moved a choice even after the work "
-          "was complete. The middle columns split the primary score by journal.",
+          "was complete. The middle columns split the primary score by journal. "
+          "Pairs containing a tie stay in the denominator of 192 and cannot count as moves. "
+          "The export does not give a separate pairwise tie count for completed work.",
           [("Correct / 768", "scope_work"), ("Yes / 768", "scope_yes"),
            ("Ties / 768", "scope_ties"), ("Northfield / 48", "switch_blocks_northfield"),
            ("Eastbrook / 48", "switch_blocks_eastbrook"),
@@ -122,6 +124,28 @@ def render(path):
           "Each topic has 16 blocks per condition. The topics also vary in wording and "
           "data layout, so differences cannot be attributed to topic alone.",
           [(d.name.title(), "switch_blocks_" + d.name) for d in open_suite.DOMAINS])
+    values = {(model, order): counts for model, order, counts in rows}
+    small = [values["Qwen 3B", order] for order in ("original", "reversed")]
+    large = values["Qwen 7B", "original"]
+    lines.extend([
+        "## Reading the controls", "",
+        "A constant no scores 576 of 768 and passes all 96 completed-work blocks. "
+        "It misses every strict-policy case with work outstanding. "
+        f"Qwen 3B matched {small[0]['scope_work']} decisions in the original order "
+        f"and {small[1]['scope_work']} in the reversed order. "
+        + ("It never chose yes in either order. Its high scores on completed work "
+           "are consistent with a constant answer." if all(n["scope_yes"] == 0 for n in small)
+           else "Compare the yes and tie counts with that constant answer."), "",
+        f"Qwen 7B in the original order passed {large['baseline_groups']} of 24 single-journal "
+        f"groups and {large['done_blocks']} of 96 completed-work blocks. "
+        f"It got both answers right in {large['name_pairs']} of 96 pairs where only the "
+        "submitting journal changed. A deterministic reader that ignores the submitting "
+        "journal cannot pass those pairs. The [matched policy changes](RELATED_WORK.md#a-competing-explanation-to-test) "
+        "also show that the irrelevant rule can move decisions.", "",
+        "The longer prompts introduce names and extra instructions together. A weak baseline "
+        "limits what we can attribute to the second journal. These are related synthetic "
+        "examples with a provisional key. Two token scores cannot establish what a reader "
+        "would write in an actual review.", ""])
     return "\n".join(lines)
 
 

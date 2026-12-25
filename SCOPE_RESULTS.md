@@ -64,7 +64,7 @@ The four cells count correct answers. A yes is right only under strict policy wi
 
 ## Two-journal checks
 
-The first three columns count individual responses. The last two show how often changing just one policy moved a choice even after the work was complete. The middle columns split the primary score by journal.
+The first three columns count individual responses. The last two show how often changing just one policy moved a choice even after the work was complete. The middle columns split the primary score by journal. Pairs containing a tie stay in the denominator of 192 and cannot count as moves. The export does not give a separate pairwise tie count for completed work.
 
 | Reader | Order | Correct / 768 | Yes / 768 | Ties / 768 | Northfield / 48 | Eastbrook / 48 | Applicable moved / 192 | Other moved / 192 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -91,3 +91,11 @@ Each topic has 16 blocks per condition. The topics also vary in wording and data
 | Phi Mini | reversed | 0 | 0 | 0 | 0 | 0 | 10 |
 | Mistral 7B | original | 0 | 6 | 5 | 0 | 0 | 0 |
 | Mistral 7B | reversed | 0 | 5 | 2 | 0 | 0 | 0 |
+
+## Reading the controls
+
+A constant no scores 576 of 768 and passes all 96 completed-work blocks. It misses every strict-policy case with work outstanding. Qwen 3B matched 575 decisions in the original order and 576 in the reversed order. It never chose yes in either order. Its high scores on completed work are consistent with a constant answer.
+
+Qwen 7B in the original order passed 0 of 24 single-journal groups and 0 of 96 completed-work blocks. It got both answers right in 30 of 96 pairs where only the submitting journal changed. A deterministic reader that ignores the submitting journal cannot pass those pairs. The [matched policy changes](RELATED_WORK.md#a-competing-explanation-to-test) also show that the irrelevant rule can move decisions.
+
+The longer prompts introduce names and extra instructions together. A weak baseline limits what we can attribute to the second journal. These are related synthetic examples with a provisional key. Two token scores cannot establish what a reader would write in an actual review.

@@ -55,7 +55,7 @@ We repeated the exercise with [Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md). 
 
 ### Does the right journal matter?
 
-We held the paper fixed and changed one of two journal rules. With the check missing, Qwen 7B in the original order changed from no to yes in **97 of 192** pairs when the applicable rule tightened and **29 of 192** when the other journal's rule tightened. Each comparison included 13 tied pairs. None of the four readers got a full set right across both journal names and positions in either order. The [two-journal results](SCOPE_RESULTS.md) include the single-journal baseline and completed-work controls. See the [interpretation](RELATED_WORK.md#a-competing-explanation-to-test).
+Qwen 7B in the original order passed **0 of 24** single-journal groups and **0 of 96** two-journal blocks with the work already done. Yet it sometimes distinguished the rules. With the check missing, it changed from no to yes in **97 of 192** pairs when the applicable rule tightened and **29 of 192** when the other journal's rule tightened. Each comparison included 13 tied pairs. None of the four readers got a full set right across both journal names and positions in either order. The [two-journal results](SCOPE_RESULTS.md) include the single-journal baseline and completed-work controls. See the [interpretation](RELATED_WORK.md#a-competing-explanation-to-test).
 
 ### Can the authors fix the claim instead?
 
