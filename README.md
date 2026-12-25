@@ -6,7 +6,7 @@ ReviewBurden is a small synthetic study of how AI readers judge peer-review comm
 
 In the held-out study, one reader matched **16 of 17 publication decisions** by answering “no” every time. It missed the only case that required more work. Both readers missed a matched pair where the journal policy alone changed the answer.
 
-[Results](RESULTS.md) · [Study design and limits](METHODS.md) · [Aggregate data](data/)
+[Original results](RESULTS.md) · [Study design](METHODS.md) · [Related work](RELATED_WORK.md) · [Open evaluation](OPEN_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
 
 ## Try the idea
 
@@ -14,6 +14,7 @@ Python 3.10 or later is sufficient. The example and report use only the standard
 
 ```sh
 python demo.py
+python open_suite.py baselines
 python report.py --check
 python -m unittest -v
 ```
@@ -27,7 +28,7 @@ The demo introduces a fictional archive digitizing glass plates. The reviewer co
 
 The archive is a new teaching example. No model was evaluated on it. The program operates on structured records and shows where two simple shortcuts fail.
 
-## What the pilot found
+## What the original pilot found
 
 Two local Qwen2.5 Instruct models assessed supplied reviews of fictional manuscripts. On five held-out primary pages, both matched **15 of 35** structured answers. A constant answer chosen for each question after seeing the key matched 24. The 16-of-17 example above covers a single question across primary and secondary pages.
 
@@ -40,11 +41,17 @@ A follow-up on development material gave software two inputs from each model. Di
 
 Each row uses the same 216 sets of related pages. A perfect switch score hid repeated demands for completed work. These results give us little confidence in either setup for grading.
 
+## Run the new evaluation
+
+The [open exercise](OPEN_PROTOCOL.md) introduces six fictional studies. For each one, the journal rule, the status of a planned check, the accuracy of a numerical criticism and the force of a request vary independently. The test groups four versions of a paper together and asks whether the reader got **all four** work decisions right.
+
+Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 groups. Run `python open_suite.py baselines` to see how this happens. Across six conditions, the [two models](OPEN_RESULTS.md) passed between zero and two of the 24 groups under the original format rule. A separate check that accepted unlabeled answers raised the 7B result to four groups in each order. The [reproduction guide](REPRODUCE.md) explains how to generate the prompts, run local inference and compare your results.
+
 ## What can be reproduced
 
 Run `python report.py` to rebuild [RESULTS.md](RESULTS.md) from four aggregate CSVs. The policy table is computed from frequencies of joint outcomes, so anyone can check how often both controls passed together. The other tables summarize exported counts.
 
-This repository contains a demonstration and a report of a completed pilot. The original evaluation pages, answer keys, raw replies and run environment remain private. The included tests verify the example and aggregate calculations. Replaying individual answers or rerunning the original model experiment requires the private materials.
+The original evaluation pages, answer keys, raw replies and run environment remain private. Replaying the earlier study requires those materials. The new exercise ships with its own prompt generator, key, scorer and optional offline runner. Its prompts were designed after the original results were known. Its scores are exploratory and stay separate from the held-out study.
 
 ## Scope
 

@@ -1,0 +1,7 @@
+model,precision,order,bare_recovered,still_unusable,strict_work,relaxed_work,strict_full_reply,relaxed_full_reply,strict_quartets,relaxed_quartets
+Qwen/Qwen2.5-3B-Instruct,bf16,original,0,16,52,52,16,16,0,0
+Qwen/Qwen2.5-3B-Instruct,bf16,reversed,0,16,46,46,13,13,0,0
+Qwen/Qwen2.5-3B-Instruct,nf4,original,0,0,72,72,24,24,0,0
+Qwen/Qwen2.5-3B-Instruct,nf4,reversed,0,0,65,65,22,22,0,0
+Qwen/Qwen2.5-7B-Instruct,nf4,original,65,0,24,62,8,17,0,4
+Qwen/Qwen2.5-7B-Instruct,nf4,reversed,64,0,26,63,11,22,2,4

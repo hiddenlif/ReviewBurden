@@ -1,4 +1,4 @@
-# Allowlist the pilot release. Keep evaluation materials out of this history.
+# Allowlist release files. Keep the original study materials and raw replies private.
 /*
 !/.gitignore
 !/.gitattributes
@@ -15,3 +15,19 @@
 !/data/policy_patterns.csv
 !/data/facts.csv
 !/data/swaps.csv
+!/EVALUATION.md
+!/OPEN_PROTOCOL.md
+!/RELATED_WORK.md
+!/open_suite.py
+!/test_open_suite.py
+!/test_open_runs.py
+!/aggregate_open.py
+!/compare_open.py
+!/run_open.py
+!/OPEN_RESULTS.md
+!/REPRODUCE.md
+!/data/open_scores.csv
+!/data/open_order.csv
+!/format_check.py
+!/test_format_check.py
+!/data/open_format.csv

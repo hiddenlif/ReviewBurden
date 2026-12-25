@@ -1,0 +1,4 @@
+model,precision,yes_to_yes,no_to_no,yes_to_no,no_to_yes,unusable
+Qwen/Qwen2.5-3B-Instruct,bf16,18,52,0,10,16
+Qwen/Qwen2.5-3B-Instruct,nf4,8,81,0,7,0
+Qwen/Qwen2.5-7B-Instruct,nf4,4,22,1,0,69

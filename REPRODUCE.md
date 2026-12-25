@@ -1,0 +1,87 @@
+# Reproducing the open evaluation
+
+[Protocol](OPEN_PROTOCOL.md) · [Run design](EVALUATION.md) · [Observed results](OPEN_RESULTS.md)
+
+## Check the repository without models
+
+From the repository root, use Python 3.10 or newer. No packages or network access are needed for these commands.
+
+```sh
+python -m unittest -q
+python report.py --check
+python open_suite.py baselines
+```
+
+These checks cover prompt construction, the provisional key, scoring, reference answers, run pairing, consistency of saved counts and the earlier aggregate report. They cannot prove that a particular model produced those counts. The earlier study can be checked only at the aggregate level.
+
+## Run the open prompts locally
+
+The optional runner needs a CUDA GPU with bfloat16 support. The measured setup used Linux under WSL, Python 3.12.15, an RTX 5060 Ti with 16 GB of memory and the following package versions. These are the versions used, without a guarantee of identical generations on other stacks.
+
+| Package | Version |
+| --- | --- |
+| torch | 2.11.0+cu129 |
+| transformers | 5.24.0 |
+| bitsandbytes | 0.50.2 |
+| accelerate | 1.16.0 |
+| tokenizers | 0.23.3 |
+| huggingface-hub | 2.4.0 |
+| safetensors | 0.8.0 |
+| numpy | 2.3.5 |
+
+For the NF4 runs, bitsandbytes reported loading its CUDA 12.8 binary with the CUDA 12.9 build of PyTorch. We checked that the model contained 4-bit layers. The runner uses greedy decoding and verifies the selected tokens against the output logits.
+
+The runner reads pinned Hugging Face snapshots from the local cache. It disables downloads and remote model code. Model weights and responses are excluded from this repository. Review each model's own terms on its model card before obtaining weights.
+
+| Alias | Checkpoint | Revision |
+| --- | --- | --- |
+| qwen3 | [Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) | `aa8e72537993ba99e69dfaafa59ed015b17504d1` |
+| qwen7 | [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) | `a09a35458c702b33eeacc393d103063234e8bc28` |
+
+Here the numbers in the aliases refer to model size. Both checkpoints are from Qwen2.5. The optional preparation step below uses the network and substantial disk space. Skip it if both revisions are already cached.
+
+```sh
+python - <<'PY'
+from huggingface_hub import snapshot_download
+from run_open import MODELS
+for model, revision in MODELS.values():
+    snapshot_download(model, revision=revision, allow_patterns=[
+        "*.safetensors", "*.json", "merges.txt", "chat_template.jinja"
+    ])
+PY
+```
+
+Use a new output directory outside all Git checkouts. The Bash commands below run one condition at a time. Each invocation loads one checkpoint and makes 96 independent calls. No key, case ID, prior response or scoring feedback is included in the user message. The native Qwen template supplies its default system message. The runner records both the base ID and a hash of the actual text along with tokens, input token hash and run settings.
+
+```sh
+set -eu
+out=$(mktemp -d)
+echo "$out"
+for order in original reversed
+do
+  python run_open.py qwen3 "$order" "$out/3-nf4-$order.jsonl"
+done
+for order in original reversed
+do
+  python run_open.py qwen7 "$order" "$out/7-nf4-$order.jsonl"
+done
+for order in original reversed
+do
+  python run_open.py qwen3 "$order" "$out/3-bf16-$order.jsonl" --precision bf16
+done
+python open_suite.py score "$out/3-nf4-original.jsonl" "$out/detail.json"
+python aggregate_open.py "$out"/*.jsonl > "$out/open_scores.csv"
+python compare_open.py "$out"/*.jsonl > "$out/open_order.csv"
+python format_check.py "$out"/*.jsonl > "$out/open_format.csv"
+diff -u data/open_scores.csv "$out/open_scores.csv"
+diff -u data/open_order.csv "$out/open_order.csv"
+diff -u data/open_format.csv "$out/open_format.csv"
+```
+
+The last commands compare a new run to the recorded counts. Keep any discrepancies and inspect the per-condition detail before interpreting them. The CSV exporters require the six planned conditions and check IDs, run settings and prompt hashes. Their inputs are local records, not authenticated transcripts. For a partial run, use `open_suite.py score` to count missing responses. Keep any new attempts in separate files.
+
+## Interpreting the CSVs
+
+- [open_scores.csv](data/open_scores.csv) has one row per model, precision and order. Each accuracy field is a count of matches. Work quartets are out of 24, individual fields and full replies out of 96, cells out of 24 and domain quartets out of four. The finding and force splits are out of 48 per level. An invalid cell answer is missing or malformed. An affected quartet contains at least one such answer.
+- [open_order.csv](data/open_order.csv) pairs the two orders by original ID. Each pair of conditions has 96 comparisons. Transitions read from original to reversed order. If either reply is unusable, that case is counted only in the unusable column.
+- [open_format.csv](data/open_format.csv) is a post hoc sensitivity check. It compares strict counts with counts that also accept three bare choices in field order. The primary scores are unchanged.

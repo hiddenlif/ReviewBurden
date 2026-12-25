@@ -72,4 +72,6 @@ The model labels 3B and 7B identify the two checkpoints. Neutral and checklist u
 
 ## Interpretation
 
+See [Related work](RELATED_WORK.md) for the distinction between factual checking, actionable suggestions and required work. The [open evaluation](OPEN_RESULTS.md) uses new cases and a separate scoring rule. Its replies are excluded from the 13,436 above.
+
 The main comparisons are behavioral tests of which decisions should change when specified evidence changes. The design can be compared with [CheckList](https://aclanthology.org/2020.acl-main.442/) and relates to work on [checking factual premises in peer reviews](https://arxiv.org/abs/2610.21046). The specific focus here is the distinction between identifying an error and justifying an additional demand. The small synthetic pilot does not support a population error rate, a model ranking or a claim of readiness for deployment.
