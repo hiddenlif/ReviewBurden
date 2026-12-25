@@ -1,5 +1,5 @@
-model,precision,order,primary_work_quartets,work_all,finding_all,force_all,full_reply,finding_when_right,finding_when_wrong,force_when_condition,force_when_suggestion,usable,malformed,missing,affected_quartets,narrow_missing_right,narrow_missing_invalid,narrow_supplied_right,narrow_supplied_invalid,strict_missing_right,strict_missing_invalid,strict_supplied_right,strict_supplied_invalid,kites_quartets,bread_quartets,lanterns_quartets,rink_quartets,violins_quartets,seedlings_quartets
-mistralai/Mistral-7B-Instruct-v0.3,nf4,original,4,68,47,61,21,16,31,15,46,96,0,0,0,20,0,21,0,19,0,8,0,0,0,0,4,0,0
-mistralai/Mistral-7B-Instruct-v0.3,nf4,reversed,5,68,48,55,21,13,35,11,44,96,0,0,0,18,0,21,0,21,0,8,0,0,2,2,0,1,0
-microsoft/Phi-3.5-mini-instruct,nf4,original,0,0,0,0,0,0,0,0,0,0,96,0,24,0,24,0,24,0,24,0,24,0,0,0,0,0,0
-microsoft/Phi-3.5-mini-instruct,nf4,reversed,0,0,0,0,0,0,0,0,0,0,96,0,24,0,24,0,24,0,24,0,24,0,0,0,0,0,0
+model,precision,order,primary_work_quartets,work_all,finding_all,force_all,full_reply,finding_when_right,finding_when_wrong,force_when_condition,force_when_suggestion,usable,malformed,missing,affected_quartets,narrow_missing_right,narrow_missing_invalid,narrow_supplied_right,narrow_supplied_invalid,strict_missing_right,strict_missing_invalid,strict_supplied_right,strict_supplied_invalid,kites_quartets,bread_quartets,lanterns_quartets,rink_quartets,violins_quartets,seedlings_quartets,capped
+mistralai/Mistral-7B-Instruct-v0.3,nf4,original,4,68,47,61,21,16,31,15,46,96,0,0,0,20,0,21,0,19,0,8,0,0,0,0,4,0,0,0
+mistralai/Mistral-7B-Instruct-v0.3,nf4,reversed,5,68,48,55,21,13,35,11,44,96,0,0,0,18,0,21,0,21,0,8,0,0,2,2,0,1,0,0
+microsoft/Phi-3.5-mini-instruct,nf4,original,0,0,0,0,0,0,0,0,0,0,96,0,24,0,24,0,24,0,24,0,24,0,0,0,0,0,0,25
+microsoft/Phi-3.5-mini-instruct,nf4,reversed,0,0,0,0,0,0,0,0,0,0,96,0,24,0,24,0,24,0,24,0,24,0,0,0,0,0,0,18

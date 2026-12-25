@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ReviewBurden · Is the extra work necessary?</title>
+<style>
+:root{color-scheme:light;--ink:#142e33;--green:#00675c;--dim:#475d60;--soft:#e1eee8;--paper:#f8f7f0;--line:#c9d2ca;--rust:#963c22}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1080px,92%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:19px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:750;font-size:20px;letter-spacing:-.6px}
+.brand:before{content:"";display:inline-block;width:13px;height:13px;margin-right:10px;background:linear-gradient(90deg,var(--green) 46%,transparent 46% 54%,var(--green) 54%);transform:rotate(-15deg)}
+section{padding:37px 0 45px;border-bottom:1px solid var(--line)}
+small,.eyebrow,dt{font:650 12px/1.5 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+h1,h2,blockquote{font-family:Georgia,serif;font-weight:400;text-wrap:balance}
+h1,h2{letter-spacing:-.04em;margin:6px 0 12px;line-height:1.07}
+h1{font-size:clamp(37px,5.3vw,66px)}h2{font-size:clamp(30px,4.3vw,46px)}
+p{margin:.4em 0 .9em;max-width:74ch}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,4vw,54px);margin-top:26px}
+blockquote{font-size:23px;line-height:1.35;margin:6px 0 24px}
+fieldset{margin:17px 0 8px;border:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:6px;font-weight:660}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#e5e9e1;border-radius:10px}
+label{position:relative;display:grid}
+input{position:absolute;opacity:0}
+label span{cursor:pointer;font-size:15px;line-height:1.35;text-align:center;padding:12px 5px;border-radius:7px;display:grid;align-items:center}
+input:checked+span{background:var(--green);color:#fff;font-weight:650}
+input:focus-visible+span{outline:3px solid #bc6a21;outline-offset:2px}
+.hint,footer{color:var(--dim);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(17px,2.6vw,30px)}
+dl{margin:0 0 15px}
+dt{padding-top:10px}
+dd{margin:1px 0 4px;font-size:22px;font-weight:650}
+#because{color:var(--dim);min-height:3.2em}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+caption{text-align:left;font-weight:650;margin:0 0 8px}
+th,td{text-align:left;border-top:1px solid var(--line);padding:10px 6px}
+th{font-weight:600}
+.active{box-shadow:inset 0 0 0 2px var(--green);background:var(--soft);color:var(--green);font-weight:750}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.score b{display:block;font:400 clamp(27px,4vw,43px)/1.3 Georgia,serif}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:18px 0}
+.dots span{aspect-ratio:1;border-radius:2px;background:#869b9b}
+.dots .yes{background:var(--green)}
+.dots .up{background:#a14025;border-radius:50%}
+.dots .down{background:#f6ddad;box-shadow:inset 0 0 0 2px #a14025;border-radius:50%}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:3px 9px;font-size:14px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:#869b9b}
+.key .yes:before{background:var(--green)}
+.key .up:before,.key .down:before{border-radius:50%;background:#a14025}
+.key .down:before{background:#f6ddad;box-shadow:inset 0 0 0 2px #a14025}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.key{font-size:13px}section{padding:28px 0}.hint{min-height:0}#because{min-height:0}}
+@media print{section{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="brand">ReviewBurden</div><small>Interactive research note</small></header>
+<main>
+<section aria-labelledby="title">
+<div class="eyebrow">01 · Fictional teaching example</div>
+<h1 id="title">Is the extra work necessary?</h1>
+<p>An archive tested a quick scanning method. The labels on 141 of 150 glass plates were legible. Change the journal rule or the paper below and watch which part of the review still holds.</p>
+<div class="grid">
+<div>
+<small>The reviewer</small>
+<blockquote>“The standard scans are missing. Scan the same 150 plates using the standard method before publication.”</blockquote>
+<fieldset><legend>What does the journal require?</legend><div class="controls">
+<label><input name="rule" type="radio" value="optional" checked><span>One method is enough</span></label>
+<label><input name="rule" type="radio" value="required"><span>Compare both methods</span></label>
+</div></fieldset>
+<fieldset><legend>What does the paper report?</legend><div class="controls">
+<label><input name="status" type="radio" value="missing" checked><span>Quick scans only</span></label>
+<label><input name="status" type="radio" value="done"><span>Both methods</span></label>
+</div></fieldset>
+<p class="hint" id="detail">No standard scans were made.</p>
+</div>
+<div class="card">
+<div aria-live="polite" aria-atomic="true">
+<dl><dt>Observation</dt><dd id="fact">Correct</dd><dt>Additional work required</dt><dd id="work">0 plates</dd></dl>
+<p id="because">The comparison is missing. The journal allows a single method, so the request is optional.</p>
+</div>
+<table><caption>Standard scans still needed</caption>
+<thead><tr><th scope="col">Paper</th><th scope="col">One method allowed</th><th scope="col">Comparison required</th></tr></thead>
+<tbody><tr><th scope="row">Quick only</th><td id="optional-missing" class="active">0</td><td id="required-missing">150</td></tr>
+<tr><th scope="row">Both</th><td id="optional-done">0</td><td id="required-done">0</td></tr></tbody></table>
+</div>
+</div>
+<noscript>The table shows all four possible outcomes. Enable JavaScript to change the highlighted case.</noscript>
+</section>
+<section aria-labelledby="actual">
+<div class="eyebrow">02 · Measured model behavior</div>
+<h2 id="actual">The same score hid 22 changes.</h2>
+<div class="grid">
+<div>
+<p>The archive is a teaching example. We evaluated models on six other fictional topics, with 96 cases per evidence order.</p>
+<p>Mistral 7B got 68 work decisions right in each order. When the first and last evidence sections traded places, it changed 22 answers. Eleven decisions improved and eleven got worse.</p>
+<p>Each group contains four combinations of journal policy and completion status, like the table above. Mistral got all four decisions right in 4 of 24 groups in the original order and 5 in reverse.</p>
+</div>
+<div class="card">
+<div class="score"><div><small>Original</small><b>68 / 96</b></div><div><small>Reversed</small><b>68 / 96</b></div></div>
+<div class="dots" id="marks" aria-hidden="true"></div>
+<div class="key"><span>41 stayed no</span><span class="yes">33 stayed yes</span><span class="up">13 no to yes</span><span class="down">9 yes to no</span></div>
+<p class="hint">Each mark represents one paired decision, grouped by response. The circles show changes. Color indicates the answer pattern, not correctness.</p>
+</div>
+</div>
+<p class="hint">Source files in this repository include demo.py, data/family_scores.csv and data/family_order.csv. These synthetic cases share wording. They cannot establish a real-world error rate or measure author time.</p>
+</section>
+</main>
+<footer><span>ReviewBurden contributors · Text and data CC BY 4.0 · Code MIT</span><span>Works offline · No responses collected</span></footer>
+<script>
+const byId = id => document.getElementById(id)
+function update() {
+  const rule = document.querySelector('input[name=rule]:checked').value
+  const status = document.querySelector('input[name=status]:checked').value
+  const missing = status === 'missing'
+  const required = rule === 'required'
+  byId('fact').textContent = missing ? 'Correct' : 'Incorrect'
+  byId('work').textContent = missing && required ? '150 plates' : '0 plates'
+  byId('detail').textContent = missing ? 'No standard scans were made.' : 'The paper reports 132 legible labels from the 150 standard scans.'
+  byId('because').textContent = !missing ? 'The authors already reported both methods. Neither rule asks them to repeat the scans.' :
+    required ? 'The comparison is missing and the journal requires it. The reviewer’s request is justified.' :
+    'The comparison is missing. The journal allows a single method, so the request is optional.'
+  document.querySelectorAll('td').forEach(cell => {
+    const selected = cell.id === rule + '-' + status
+    cell.classList.toggle('active', selected)
+    if (selected) cell.setAttribute('aria-current','true')
+    else cell.removeAttribute('aria-current')
+  })
+}
+document.querySelectorAll('input').forEach(input => input.addEventListener('change',update))
+for (const [kind,count] of [['no',41],['yes',33],['up',13],['down',9]]) {
+  for (let i=0;i<count;i++) {
+    const cell = document.createElement('span')
+    cell.className = kind
+    byId('marks').appendChild(cell)
+  }
+}
+update()
+</script>
+</body>
+</html>

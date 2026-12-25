@@ -12,8 +12,8 @@ The two checkpoints each read 96 cases twice. The second presentation reversed t
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Mistral 7B | Original | 96 | 4 | 68 | 47 | 61 | 21 |
 | Mistral 7B | Reversed | 96 | 5 | 68 | 48 | 55 | 21 |
-| Phi-3.5 Mini | Original | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Phi-3.5 Mini | Reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Phi-3.5 Mini | Original | 0 | 0 | 0 | 0 | 0 | 0 |
+| Phi-3.5 Mini | Reversed | 0 | 0 | 0 | 0 | 0 | 0 |
 
 All 384 calls returned a reply. The primary scorer treats a format failure as a miss on every field. Phi reached the 32-token cap without a stop token on 25 replies in the original order and 18 in reverse. Mistral never reached the cap. See the [scores by condition, answer level and topic](data/family_scores.csv).
 

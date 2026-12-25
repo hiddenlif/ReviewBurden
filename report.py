@@ -93,6 +93,21 @@ def render(folder):
           "The constant reference uses the most frequent answer for each question "
           "after seeing the key. Scores count matches.",
           ["Sample", "3B", "7B", "Constant", "Answers per model"], summary)
+    decisions = read_counts(folder / "publication.csv",
+                            "model sample required_yes required_no optional_yes optional_no",
+                            product(MODELS, ["heldout"]), (1, 1, 16, 16))
+    publication = []
+    for model in MODELS:
+        tp, fn, fp, tn = decisions[model, "heldout"]
+        if tp + fn != 1 or fp + tn != 16:
+            raise ValueError("The held-out publication counts must cover 1 required and 16 optional")
+        publication.append([model, tp, fn, fp, tn, tp + tn])
+    table("Publication decisions on the held-out paper",
+          "One question across five primary and twelve secondary pages. Each reader saw the "
+          "same 17 cases. Only one required more work. These decisions already contribute "
+          "to the totals above.",
+          ["Model", "Required, said yes", "Required, said no", "Optional, said yes",
+           "Optional, said no", "Matches / 17"], publication)
     table("Exploratory policy checks",
           "Each column is out of 216. A set passes only if both pairs pass. "
           "Strict misses count errors under the strict policy when work was already complete. "

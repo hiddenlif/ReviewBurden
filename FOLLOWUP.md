@@ -15,7 +15,7 @@ Each call uses one fresh user message, the checkpoint's own template and generat
 
 The primary measure for each condition remains the count of groups with all four work decisions correct, out of 24. Report both orders separately. Include each work cell, finding and force accuracy, full replies, counts by topic and unusable answers. Count work decisions that change between orders only among pairs with two valid replies, alongside the number excluded.
 
-The secondary [format check](format_check.py) was introduced after seeing the Qwen outputs. For both new readers it is specified in advance. It accepts three bare choices on separate lines in the requested order, preserving the original case and whitespace rules. It cannot replace the primary measure. No further repairs are planned.
+The secondary [format check](format_check.py) was introduced after seeing the Qwen outputs. For both new readers it is specified in advance. It accepts three bare choices on separate lines in the requested order, preserving the original case and whitespace rules. It cannot replace the primary measure. No further repairs were planned at that point. After seeing the first Phi responses we added the separate [comma diagnostic](FAMILY_RESULTS.md#what-could-be-read-from-phis-replies). It does not change the original scores.
 
 Compare to the [original NF4 results](OPEN_RESULTS.md) descriptively. Changing checkpoints also changes tokenization and native chat formatting. One checkpoint per additional family and one generation per prompt cannot isolate family or size effects. Reusing the same open cases adds no new held-out evidence.
 
@@ -37,6 +37,17 @@ done
 python aggregate_open.py "$out"/*.jsonl > "$out/family_scores.csv"
 python compare_open.py "$out"/*.jsonl > "$out/family_order.csv"
 python format_check.py "$out"/*.jsonl > "$out/family_format.csv"
+diff -u data/family_scores.csv "$out/family_scores.csv"
+diff -u data/family_order.csv "$out/family_order.csv"
+diff -u data/family_format.csv "$out/family_format.csv"
 ```
 
-The three files follow the [original CSV definitions](REPRODUCE.md). Keep the four follow-up files separate from the six original files when exporting.
+The three files follow the [original CSV definitions](REPRODUCE.md). Keep the four follow-up files separate from the six original files when exporting. For the post hoc check, set `original` to the directory containing the six original logs and `out` to the directory above.
+
+```sh
+python comma_check.py "$original"/*.jsonl > "$out/comma-original.csv"
+python comma_check.py "$out"/*.jsonl > "$out/comma-followup.csv"
+cat "$out/comma-original.csv" > "$out/comma_check.csv"
+tail -n +2 "$out/comma-followup.csv" >> "$out/comma_check.csv"
+diff -u data/comma_check.csv "$out/comma_check.csv"
+```

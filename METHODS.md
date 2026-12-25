@@ -63,6 +63,7 @@ In a row-swap block, two possible claims are crossed with two placements of the 
 
 ## Data dictionary
 
+- [publication.csv](data/publication.csv) pools the final publication question across all 17 held-out pages. Each column gives the requirement under the key followed by the model's answer. A correct decision is either required with a yes or optional with a no. The pooled result is descriptive and does not replace the primary tests.
 - [scores.csv](data/scores.csv) records matches, the constant reference and the denominator for each sample and model.
 - [policy_patterns.csv](data/policy_patterns.csv) is a histogram. Each of the four binary fields means that the publication decision matched the key (1) or missed (0). The first pair concerns missing results and the second pair concerns reported results. Within a pair, permissive policy comes first. Frequency counts how many sets shared that pattern. Zero-frequency patterns are omitted. Only a row of four ones contributes to complete-set success.
 - [facts.csv](data/facts.csv) counts correct pairs for number-only and judgment-only claims, then for combined claims with either a wrong count alone or both parts wrong.

@@ -10,6 +10,10 @@ import compare_open
 import open_suite as suite
 import run_open as runner
 
+# Synthetic values for the settings that run_open.py records from the machine.
+MACHINE = dict(python="test", packages={"torch": "test"}, gpu="test", cuda="test",
+               layers_nf4=1, stops=[2], pad=2)
+
 
 class Runs(unittest.TestCase):
     def test_reverse_only_sections(self):
@@ -37,9 +41,9 @@ class Runs(unittest.TestCase):
     def test_provenance_checks(self):
         name, pin = runner.MODELS["qwen3"]
         info = dict(checkpoint=name, revision=pin, order="original", precision="nf4",
-                    limit=runner.LIMIT, suite=suite.VERSION)
+                    limit=runner.LIMIT, suite=suite.VERSION, **MACHINE)
         perfect = suite.reference_replies(suite.expected)
-        rows = [dict(id=i, run=info, prompt_sha256=runner.digest(p), reply=perfect[i])
+        rows = [dict(id=i, run=info, prompt_sha256=runner.digest(p), reply=perfect[i], tokens=[2])
                 for i, p, _ in suite.build()]
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "records"
@@ -71,13 +75,13 @@ class Runs(unittest.TestCase):
             for alias, precision, order in sorted(aggregate_open.FOLLOWUP):
                 model, revision = runner.MODELS[alias]
                 info = dict(checkpoint=model, revision=revision, precision=precision,
-                            order=order, limit=runner.LIMIT, suite=suite.VERSION)
+                            order=order, limit=runner.LIMIT, suite=suite.VERSION, **MACHINE)
                 path = Path(d) / (alias + order)
                 paths.append(path)
                 with path.open("w", encoding="utf-8") as f:
                     for i, text, _ in suite.build():
                         h = runner.digest(runner.stimulus(text, order))
-                        f.write(json.dumps(dict(id=i, prompt_sha256=h, run=info, reply=perfect[i])) + "\n")
+                        f.write(json.dumps(dict(id=i, prompt_sha256=h, run=info, reply=perfect[i], tokens=[2])) + "\n")
             runs = aggregate_open.load_grid(paths[::-1])
             self.assertEqual([r[:3] for r in runs], sorted(aggregate_open.FOLLOWUP))
             self.assertEqual([r["yes_to_yes"] for r in compare_open.paired_rows(runs)], [24, 24])

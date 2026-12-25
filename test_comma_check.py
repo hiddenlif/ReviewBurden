@@ -160,10 +160,12 @@ class CommandLine(unittest.TestCase):
         model, precision, order = condition
         checkpoint, revision = run_open.MODELS[model]
         info = dict(checkpoint=checkpoint, revision=revision, precision=precision, order=order,
-                    limit=run_open.LIMIT, suite=suite.VERSION)
+                    limit=run_open.LIMIT, suite=suite.VERSION, python="test", gpu="test",
+                    cuda="test", packages={"torch": "test"}, stops=[2], pad=2,
+                    layers_nf4=int(precision == "nf4"))
         path = self.folder / "-".join(condition)
         path.write_text("".join(
-            json.dumps(dict(id=uid, run=info, reply=replies[uid],
+            json.dumps(dict(id=uid, run=info, reply=replies[uid], tokens=[2],
                             prompt_sha256=run_open.digest(run_open.stimulus(prompt, order)))) + "\n"
             for uid, prompt, _ in suite.build()), encoding="utf-8")
         return str(path)

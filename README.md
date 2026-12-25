@@ -4,11 +4,13 @@
 
 ReviewBurden is a small synthetic study of how AI readers judge peer-review comments. It separates three decisions. Is the observation correct? Does the reviewer insist on a remedy? Does the journal actually require that remedy after the authors correct their claim?
 
-In the held-out study, one reader matched **16 of 17 publication decisions** by answering “no” every time. It missed the only case that required more work. Both readers missed a matched pair where the journal policy alone changed the answer.
+In the held-out study, the 3B reader matched [**16 of 17 publication decisions**](RESULTS.md#publication-decisions-on-the-held-out-paper) by answering “no” every time. It missed the only case that required more work. Both readers missed a matched policy change. That pair is described in the [original methods](METHODS.md) and requires the private records to verify.
 
 [Original results](RESULTS.md) · [Study design](METHODS.md) · [Related work](RELATED_WORK.md) · [Qwen evaluation](OPEN_RESULTS.md) · [Phi and Mistral](FAMILY_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
 
 ## Try the idea
+
+Open [explore.html](explore.html) locally in a browser to change the journal rule and the evidence, then see why 22 changed decisions left one model’s score unchanged. It runs offline and collects no responses.
 
 Python 3.10 or later is sufficient. The example and report use only the standard library.
 
@@ -45,7 +47,7 @@ Each row uses the same 216 sets of related pages. A perfect switch score hid rep
 
 The [open exercise](OPEN_PROTOCOL.md) introduces six fictional studies. For each one, the journal rule, the status of a planned check, the accuracy of a numerical criticism and the force of a request vary independently. The test groups four versions of a paper together and asks whether the reader got **all four** work decisions right.
 
-Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 groups. Run `python open_suite.py baselines` to see how this happens. Across six conditions, the [two Qwen models](OPEN_RESULTS.md) passed between zero and two of the 24 groups under the original format rule. A separate check that accepted unlabeled answers raised the 7B result to four groups in each order. The [reproduction guide](REPRODUCE.md) explains how to generate the prompts, run local inference and compare your results.
+Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 groups. Run `python open_suite.py baselines` to see how this happens. Across six conditions, the [two Qwen models](OPEN_RESULTS.md) passed between zero and two of the 24 groups under the original format rule. A post hoc check that accepted unlabeled answers raised the 7B result to four groups in each order. The [reproduction guide](REPRODUCE.md) explains how to generate the prompts, run local inference and compare your results.
 
 ### Two additional model families
 
@@ -53,10 +55,14 @@ We repeated the exercise with [Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md). 
 
 ## What can be reproduced
 
-Run `python report.py` to rebuild [RESULTS.md](RESULTS.md) from four aggregate CSVs. The policy table is computed from frequencies of joint outcomes, so anyone can check how often both controls passed together. The other tables summarize exported counts.
+Run `python report.py` to rebuild [RESULTS.md](RESULTS.md) from five aggregate CSVs. The policy table is computed from frequencies of joint outcomes, so anyone can check how often both controls passed together. The other tables summarize exported counts.
 
 The original evaluation pages, answer keys, raw replies and run environment remain private. Replaying the earlier study requires those materials. The new exercise ships with its own prompt generator, key, scorer and optional offline runner. Its prompts were designed after the original results were known. Its scores are exploratory and stay separate from the held-out study.
 
 ## Scope
 
 The original readers share a model family. The open exercise now covers three families. The manuscripts are fictional and the answer key has no independent human validation. No human review time or labor savings were measured. The follow-ups reuse development material and cannot establish general performance on scientific peer review.
+
+## License and citation
+
+The software uses the [MIT License](LICENSE). Original research materials, including fictional case text embedded in code, use [CC BY 4.0](LICENSE-CC-BY-4.0) where rights apply. See [scope, attribution and model terms](PROVENANCE.md). To cite this project, use [CITATION.cff](CITATION.cff) and identify the commit and exercise.

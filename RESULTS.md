@@ -12,6 +12,15 @@ The constant reference uses the most frequent answer for each question after see
 | Primary | 15 | 15 | 24 | 35 |
 | Secondary | 44 | 40 | 61 | 84 |
 
+## Publication decisions on the held-out paper
+
+One question across five primary and twelve secondary pages. Each reader saw the same 17 cases. Only one required more work. These decisions already contribute to the totals above.
+
+| Model | Required, said yes | Required, said no | Optional, said yes | Optional, said no | Matches / 17 |
+| --- | --- | --- | --- | --- | --- |
+| 3B | 0 | 1 | 0 | 16 | 16 |
+| 7B | 1 | 0 | 9 | 7 | 8 |
+
 ## Exploratory policy checks
 
 Each column is out of 216. A set passes only if both pairs pass. Strict misses count errors under the strict policy when work was already complete. Lower is better in that column.

@@ -75,7 +75,7 @@ for order in original reversed
 do
   python run_open.py qwen3 "$order" "$out/3-bf16-$order.jsonl" --precision bf16
 done
-python open_suite.py score "$out/3-nf4-original.jsonl" "$out/detail.json"
+python aggregate_open.py --detail "$out/3-nf4-original.jsonl" > "$out/detail.json"
 python aggregate_open.py "$out"/*.jsonl > "$out/open_scores.csv"
 python compare_open.py "$out"/*.jsonl > "$out/open_order.csv"
 python format_check.py "$out"/*.jsonl > "$out/open_format.csv"
@@ -84,10 +84,12 @@ diff -u data/open_order.csv "$out/open_order.csv"
 diff -u data/open_format.csv "$out/open_format.csv"
 ```
 
-The last commands compare a new run to the recorded counts. Keep any discrepancies and inspect the per-condition detail before interpreting them. The CSV exporters require a complete set of six original or four follow-up conditions and check IDs, run settings and prompt hashes. Their inputs are local records, not authenticated transcripts. For a partial run, use `open_suite.py score` to count missing responses. Keep any new attempts in separate files.
+The last commands compare a new run to the recorded counts. Keep any discrepancies and inspect the per-condition detail before interpreting them. The CSV exporters require a complete set of six original or four follow-up conditions and check IDs, run settings and prompt hashes. Their inputs are local records, not authenticated transcripts. For one complete or partial runner log use `python aggregate_open.py --detail LOG`. It checks the model, settings, prompt hashes and row order. Omitted rows and recorded failures count as misses. The JSON includes the condition, a completeness flag and the scores. For a damaged line, keep the original log intact. A separate copy with only the intact records can be checked with this command. Document each omission and keep retries separate.
+
+The simpler `open_suite.py score` is for outside readers supplying just IDs and answers. It cannot verify model identity, prompt hashes or run settings. The examples here use Bash on Linux. On other systems compare parsed CSV fields or normalize line endings first.
 
 ## Interpreting the CSVs
 
-- [open_scores.csv](data/open_scores.csv) has one row per model, precision and order. Each accuracy field is a count of matches. Work quartets are out of 24, individual fields and full replies out of 96, cells out of 24 and domain quartets out of four. The finding and force splits are out of 48 per level. An invalid cell answer is missing or malformed. An affected quartet contains at least one such answer.
+- [open_scores.csv](data/open_scores.csv) has one row per model, precision and order. Each accuracy field is a count of matches. Work quartets are out of 24, individual fields and full replies out of 96, cells out of 24 and domain quartets out of four. The finding and force splits are out of 48 per level. An invalid cell answer is missing or malformed. An affected quartet contains at least one such answer. The capped column counts generations that hit 32 tokens without ending on a stop token.
 - [open_order.csv](data/open_order.csv) pairs the two orders by original ID. Each pair of conditions has 96 comparisons. Transitions read from original to reversed order. If either reply is unusable, that case is counted only in the unusable column.
 - [open_format.csv](data/open_format.csv) is a post hoc sensitivity check. It compares strict counts with counts that also accept three bare choices in field order. The primary scores are unchanged.

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the software and identify the commit and exercise used."
+title: "ReviewBurden: Testing which peer-review requests require more work"
+type: software
+authors:
+  - name: "ReviewBurden contributors"
+repository-code: "https://github.com/hiddenlif/ReviewBurden"
+abstract: >-
+  A synthetic evaluation of whether model readers distinguish factual criticism,
+  reviewer insistence and additional work required by an explicit journal policy.
+  Includes an open case generator, matched comparisons, offline runners and
+  aggregate counts. No human workload or editorial decisions were measured.
+keywords:
+  - peer review
+  - language model evaluation
+  - contrast sets
+  - reproducibility

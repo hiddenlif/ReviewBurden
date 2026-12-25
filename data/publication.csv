@@ -1,0 +1,3 @@
+model,sample,required_yes,required_no,optional_yes,optional_no
+3B,heldout,0,1,0,16
+7B,heldout,1,0,9,7

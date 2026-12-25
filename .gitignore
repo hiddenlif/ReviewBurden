@@ -43,3 +43,11 @@
 !/test_work_choice.py
 !/data/work_choice.csv
 !/WORK_CHOICE.md
+!/LICENSE
+!/LICENSE-CC-BY-4.0
+!/PROVENANCE.md
+!/CITATION.cff
+!/data/publication.csv
+!/test_release.py
+!/explore.html
+!/test_logs.py

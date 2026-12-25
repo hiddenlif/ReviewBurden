@@ -32,7 +32,7 @@ Each cell below counts correct decisions out of 24. Only the third column of dec
 | 7B NF4 | Original | 8 | 6 | 6 | 4 |
 | 7B NF4 | Reversed | 8 | 8 | 4 | 6 |
 
-The most informative failure comes from the 3B NF4 reader. Every reply followed the format. In the original order it correctly dismissed every optional request. It also dismissed 20 of 24 requests for required, unfinished work. Its 72 correct decisions equal the total for always answering “no”. The model actually answered “yes” eight times, four of them for work already done. It never got the whole pattern right.
+The most informative failure comes from the 3B NF4 reader. Every reply followed the format. In the original order it correctly declined additional work in every case under the permissive policy. It also dismissed 20 of 24 requests for required, unfinished work. Its 72 correct decisions equal the total for always answering “no”. The model actually answered “yes” eight times, four of them for work already done. It never got the whole pattern right.
 
 [Reversing the evidence](data/open_order.csv) changed 7 of 96 usable pairs for 3B NF4 and 10 of 80 for 3B BF16. All changed from “no” to “yes”. For 7B, one decision changed in 27 usable pairs. The other 69 pairs had a format failure on at least one side. That leaves too little comparable evidence to infer greater stability for 7B.
 

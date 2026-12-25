@@ -7,7 +7,7 @@ A reply that fails the strict format is recovered only when it holds exactly thr
 words, one per line, in the order the prompt asked for. Case must match exactly. Whitespace
 follows the strict rules. Every other unusable reply stays unusable and stays in the counts.
 
-Run: python format_check.py RUN1 RUN2 RUN3 RUN4 RUN5 RUN6
+Run: python format_check.py followed by six original or four follow-up log paths.
 """
 import argparse
 import csv
