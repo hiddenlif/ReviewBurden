@@ -1,0 +1,13 @@
+# Decision transfer protocol
+
+## Prospective design
+
+This local freeze precedes inference on the extension. It is an internal holdout from development, with new synthetic cases. No independent registration or human validation. Familiar rule mechanisms and shared sentence patterns limit transfer. Treat publication of the suite as the end of its use as a blind holdout. Never pool it with the original pilot.
+
+The primary question is whether the same reader gives the correct work decision in both orders. This measure penalizes a reader that always chooses the same wrong answer. Count exact ties as failures. Report first and second accuracy, paired shift in percentage points, strict joint success, valid answer switches, corrections and regressions. Show the always-no shortcut and the shortcut that demands every missing comparison. The policy-aware oracle is a check of implementation only.
+
+The 512 base cases cross 64 fictional topics with eight binary evidence configurations. Each topic supplies a block. The four policies rotate by topic and state. Reviewer tone counterbalances across topics. A report of completed work always resolves the obligation. Reverse journal and review sections without changing wording. On the first 16 topics also invert tone and separately swap policies (universal versus conditional with exemption, claim-only versus exemption-only). Measure compliant paired changes when the policy changes the key, false changes when the key stays fixed and sensitivity to tone. These are secondary diagnostics. There are 1,280 prompts per checkpoint. Subjects recur across conditions. Count cases once.
+
+Run six pinned instruction checkpoints with local weights, a fresh native chat and no tools. SmolLM2 1.7B, Qwen2.5 1.5B and 3B, Phi-3.5 Mini use bfloat16. Qwen2.5 7B and Mistral 7B v0.3 use NF4. Batch size 16. The larger first-position logit of standalone lowercase yes and no wins. Equal logits abstain. Retain both scores. This measures a constrained binary preference only. Compare models descriptively. Quantization and template differences confound model comparisons. No ranking claim.
+
+Use a paired block bootstrap over 64 whole topics, 5,000 draws, seed 4129, reporting 2.5 and 97.5 percentiles for joint accuracy and order shift. These intervals measure variation under reweighting the selected fictional topics. They cannot estimate human labor or performance on real journals. This grid exactly covers each policy, factual state and tone combination eight times. We chose complete balance over a power claim based on independent draws. No stopping on model scores. Document incomplete runs, changes to the protocol and failures separately.

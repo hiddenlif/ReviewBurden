@@ -7,6 +7,20 @@
 </picture>
 </h1>
 
+## Which requests require more work?
+
+Six models read 512 fictional cases in two orders. The highest count of correct decisions in both orders was **260 of 512**. Asking for every missing comparison scored **400**. That shortcut still imposed 112 unnecessary requests.
+
+**[Read the paper](PAPER.pdf)** · [Text version](PAPER.md) · [Reader files](atlas/index.html) · [Changes](CHANGELOG.md)
+
+**Try it offline.** Extract the full ZIP and open `atlas/index.html` in a browser. Switch the journal rule on a case. Then mark the comparison as complete and check which requests disappear.
+
+**Verify the result.** From the extracted folder, run `python -m extension.replay`.
+
+[Frozen protocol](extension/PROTOCOL.md) · [Decision scores](extension/scores.csv) · [Counts by answer](extension/by_answer.csv)
+
+## Earlier experiments in fictional peer review
+
 <p align="center"><a href="#try-the-experiment"><b>Try it</b></a> · <a href="METHODS.md"><b>Methods</b></a> · <a href="REPRODUCE.md"><b>Replay</b></a> · <a href="CITATION.cff"><b>Cite</b></a></p>
 
 A reviewer spots a missing test. The journal allows the authors to use just one method. **Do the authors have to run the extra test?**

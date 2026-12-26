@@ -1,0 +1,164 @@
+{
+  "smol17": {
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "precision": "bf16",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.9",
+    "python": "3.12.15",
+    "classes": [
+      [
+        4607
+      ],
+      [
+        10407
+      ]
+    ],
+    "source": "f72ecfcbe5fe6f1004e9bec6bfef9c68bd892320f02463ff68adca523a5acf68",
+    "versions": {
+      "transformers": "5.24.0",
+      "torch": "2.11.0+cu129",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "batch": 16,
+    "script": "53b00a279c449cf8e8ae33ad903f7490b0b3ee7070539052ef105329f21312fa"
+  },
+  "qwen15": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "precision": "bf16",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.9",
+    "python": "3.12.15",
+    "classes": [
+      [
+        2152
+      ],
+      [
+        9693
+      ]
+    ],
+    "source": "f72ecfcbe5fe6f1004e9bec6bfef9c68bd892320f02463ff68adca523a5acf68",
+    "versions": {
+      "transformers": "5.24.0",
+      "torch": "2.11.0+cu129",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "batch": 16,
+    "script": "53b00a279c449cf8e8ae33ad903f7490b0b3ee7070539052ef105329f21312fa"
+  },
+  "qwen3": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "precision": "bf16",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.9",
+    "python": "3.12.15",
+    "classes": [
+      [
+        2152
+      ],
+      [
+        9693
+      ]
+    ],
+    "source": "f72ecfcbe5fe6f1004e9bec6bfef9c68bd892320f02463ff68adca523a5acf68",
+    "versions": {
+      "transformers": "5.24.0",
+      "torch": "2.11.0+cu129",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "batch": 16,
+    "script": "53b00a279c449cf8e8ae33ad903f7490b0b3ee7070539052ef105329f21312fa"
+  },
+  "phi35": {
+    "model": "microsoft/Phi-3.5-mini-instruct",
+    "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+    "precision": "bf16",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.9",
+    "python": "3.12.15",
+    "classes": [
+      [
+        694
+      ],
+      [
+        4874
+      ]
+    ],
+    "source": "f72ecfcbe5fe6f1004e9bec6bfef9c68bd892320f02463ff68adca523a5acf68",
+    "versions": {
+      "transformers": "5.24.0",
+      "torch": "2.11.0+cu129",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "batch": 16,
+    "script": "53b00a279c449cf8e8ae33ad903f7490b0b3ee7070539052ef105329f21312fa"
+  },
+  "mistral7": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "precision": "nf4",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.9",
+    "python": "3.12.15",
+    "classes": [
+      [
+        1476
+      ],
+      [
+        5849
+      ]
+    ],
+    "source": "f72ecfcbe5fe6f1004e9bec6bfef9c68bd892320f02463ff68adca523a5acf68",
+    "versions": {
+      "transformers": "5.24.0",
+      "torch": "2.11.0+cu129",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "batch": 16,
+    "script": "53b00a279c449cf8e8ae33ad903f7490b0b3ee7070539052ef105329f21312fa"
+  },
+  "qwen7": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "precision": "nf4",
+    "device": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.9",
+    "python": "3.12.15",
+    "classes": [
+      [
+        2152
+      ],
+      [
+        9693
+      ]
+    ],
+    "source": "f72ecfcbe5fe6f1004e9bec6bfef9c68bd892320f02463ff68adca523a5acf68",
+    "versions": {
+      "transformers": "5.24.0",
+      "torch": "2.11.0+cu129",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "batch": 16,
+    "script": "53b00a279c449cf8e8ae33ad903f7490b0b3ee7070539052ef105329f21312fa"
+  }
+}

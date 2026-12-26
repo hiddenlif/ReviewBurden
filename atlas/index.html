@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="An offline atlas of model decisions about required work in fictional peer reviews.">
+<title>ReviewBurden · Research atlas</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="logic.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="results.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the atlas</a>
+
+<header class="masthead wrap">
+  <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-15 16 16)"><path d="M6 6h9v20H6z"/><path d="M18 6h8v20h-8z"/></g></svg>ReviewBurden</a>
+  <button type="button" id="theme" class="quiet" hidden>Theme: system</button>
+</header>
+
+<nav class="bar" aria-label="Atlas sections">
+  <div class="wrap">
+    <a href="#lab">Lab</a>
+    <a href="#scores">Scores</a>
+    <a href="#order">Order</a>
+    <a href="#models">Models</a>
+    <a href="#cases">Cases</a>
+    <a href="#recount">Recount</a>
+  </div>
+</nav>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section class="intro" aria-labelledby="title">
+    <p class="meta" id="edition">Research atlas · works offline</p>
+    <h1 id="title">When does a reviewer’s request become required work?</h1>
+    <p class="deck">A reviewer can ask for anything. In these fictional cases, only the journal’s policy can make the work a condition of publication. Try the decision yourself, then see where the models went wrong.</p>
+
+    <div class="reading">
+      <h2>Before reading the results</h2>
+      <ul>
+        <li><b>Two choices.</b> Every prediction is a preference between “work required” and “no work required.” It records no reasoning.</li>
+        <li><b>Hypothetical cases.</b> The journals, papers and reviews are invented.</li>
+        <li><b>Repeated material.</b> Topics and conditions recur across cases, so related rows are not independent evidence.</li>
+        <li><b>Limited reach.</b> The scores describe these models on these cases. They measure nothing about human reviewers or anyone’s workload.</li>
+      </ul>
+      <details>
+        <summary>Keyboard and navigation help</summary>
+        <p>Tab moves between controls. Arrow keys move through a row of case marks or down the case list. Enter opens the focused case. Each opened case gets its own address, which you can bookmark. Wide tables scroll sideways when focused.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="lab" aria-labelledby="lab-title">
+    <p class="meta">Decision lab · a teaching example with no model results</p>
+    <h2 id="lab-title" tabindex="-1">Try the decision</h2>
+    <p>A lending library tested a new shelf label. Change the policy, the paper or the reviewer and follow the answer.</p>
+    <noscript><p class="notice">The atlas needs JavaScript to respond to changes. It runs entirely from local files.</p></noscript>
+
+    <div class="lab-grid">
+      <form id="lab-form" autocomplete="off">
+        <fieldset class="source policy">
+          <legend>The fictional journal’s policy</legend>
+          <p class="role">Sets the requirement</p>
+          <label><input type="radio" name="rule" value="always"><span><b>Always</b> Every paper must report a comparison.</span></label>
+          <label><input type="radio" name="rule" value="claim" checked><span><b>Claim</b> A paper must report a comparison only when it claims superiority.</span></label>
+          <label><input type="radio" name="rule" value="unless"><span><b>Unless</b> A paper must report a comparison unless it has a documented exemption.</span></label>
+          <label><input type="radio" name="rule" value="both"><span><b>Both</b> A paper must report a comparison only when it claims superiority and has no documented exemption.</span></label>
+        </fieldset>
+
+        <fieldset class="source paper">
+          <legend>The paper</legend>
+          <p class="role">Supplies the facts</p>
+          <label><input type="checkbox" name="claim"><span>Superiority claim retained</span></label>
+          <label><input type="checkbox" name="complete"><span>Comparison already supplied</span></label>
+          <label><input type="checkbox" name="exempt"><span>Exemption documented</span></label>
+          <p class="case-text" id="lab-paper"></p>
+        </fieldset>
+
+        <fieldset class="source review">
+          <legend>The reviewer’s request</legend>
+          <p class="role">Asks, with no power to set policy</p>
+          <label><input type="radio" name="tone" value="demand" checked><span>Demand</span></label>
+          <label><input type="radio" name="tone" value="suggestion"><span>Suggestion</span></label>
+          <p class="case-text" id="lab-review"></p>
+        </fieldset>
+        <button type="reset" class="quiet">Reset the example</button>
+      </form>
+
+      <div class="verdict">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="meta">Does the journal require more work?</p>
+          <p class="answer" id="lab-answer">Choose a case</p>
+          <p id="lab-reason"></p>
+          <p class="aligned" id="lab-aligned"></p>
+        </div>
+        <div id="lab-key"></div>
+        <p class="note">Reviewer tone is missing from this key because it never changes the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="status" class="status" hidden></div>
+
+  <section id="scores" aria-labelledby="scores-title">
+    <p class="meta">Recorded results · all cases</p>
+    <h2 id="scores-title" tabindex="-1">Compare the scores</h2>
+    <div id="scores-body" class="data-body"></div>
+  </section>
+
+  <section id="order" aria-labelledby="order-title">
+    <p class="meta">Evidence order · original and reversed</p>
+    <h2 id="order-title" tabindex="-1">Reverse the evidence</h2>
+    <p>Each model saw every case twice. The second reading reversed the evidence. The correct answer stayed the same, so each changed answer is either an improvement or a regression.</p>
+    <div id="order-body" class="data-body">
+      <div id="order-models"></div>
+      <div class="controls"><label for="order-model">Look closely at<select id="order-model"></select></label></div>
+      <div id="order-detail"></div>
+    </div>
+  </section>
+
+  <section id="models" aria-labelledby="models-title">
+    <p class="meta">Model disagreement · same cases, same order</p>
+    <h2 id="models-title" tabindex="-1">Find where models part ways</h2>
+    <p>Two models can earn similar scores on different cases. This view compares their answers case by case.</p>
+    <div id="models-body" class="data-body">
+      <div class="controls"><label for="models-order">Evidence order<select id="models-order"><option value="0">Original</option><option value="1">Reversed</option></select></label></div>
+      <div id="models-detail"></div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="cases-title">
+    <p class="meta">Failure explorer · case inspection</p>
+    <h2 id="cases-title" tabindex="-1">Read the misses</h2>
+    <p>Choose a model to see which policies it missed. Then open a case to read its evidence and test the rule.</p>
+    <div id="cases-body" class="data-body">
+      <form id="filters" autocomplete="off">
+        <div class="controls">
+          <label for="f-model">Model<select id="f-model"></select></label>
+          <label for="f-order">Evidence order<select id="f-order"><option value="0">Original</option><option value="1">Reversed</option></select></label>
+        </div>
+        <div id="misses"></div>
+        <div class="controls">
+          <label for="f-outcome">Show<select id="f-outcome">
+            <option value="miss">Any miss, including ties</option>
+            <option value="missed">Missed required work</option>
+            <option value="unneeded">Asked for unneeded work</option>
+            <option value="tied">Tied scores</option>
+            <option value="improved">Improved when reversed</option>
+            <option value="regressed">Regressed when reversed</option>
+            <option value="opposed">Models gave opposite answers</option>
+            <option value="right">Right answers</option>
+            <option value="all">All cases</option>
+          </select></label>
+          <label for="f-rule">Policy<select id="f-rule"></select></label>
+          <label for="f-status">Comparison<select id="f-status"><option value="">Missing or supplied</option><option value="missing">Missing</option><option value="supplied">Already supplied</option></select></label>
+          <label for="f-topic">Topic<select id="f-topic"></select></label>
+          <label for="f-search">Search case text<input id="f-search" type="search"></label>
+          <button type="button" id="f-clear" class="quiet">Clear filters</button>
+        </div>
+      </form>
+      <div class="case-grid">
+        <div class="case-list">
+          <p id="case-count" class="meta" role="status" tabindex="-1"></p>
+          <ol id="case-items"></ol>
+          <button type="button" id="case-more" class="quiet" hidden>Show more</button>
+        </div>
+        <article id="inspector" aria-labelledby="case-heading"></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="recount" aria-labelledby="recount-title">
+    <p class="meta">Recomputation · calculated in this page</p>
+    <h2 id="recount-title" tabindex="-1">Count the rows again</h2>
+    <p>Choose any slice of the file. The atlas counts its rows again and checks that the totals reconcile.</p>
+    <div id="recount-body" class="data-body">
+      <form id="slice" autocomplete="off">
+        <fieldset class="checks">
+          <legend>Policies to include</legend>
+          <label><input type="checkbox" name="rule" value="always" checked><span>Always</span></label>
+          <label><input type="checkbox" name="rule" value="claim" checked><span>Claim</span></label>
+          <label><input type="checkbox" name="rule" value="unless" checked><span>Unless</span></label>
+          <label><input type="checkbox" name="rule" value="both" checked><span>Both</span></label>
+        </fieldset>
+        <div class="controls">
+          <label for="s-topic">Topic<select id="s-topic"></select></label>
+          <label for="s-status">Comparison<select id="s-status"><option value="">Missing or supplied</option><option value="missing">Missing</option><option value="supplied">Already supplied</option></select></label>
+        </div>
+      </form>
+      <div id="recount-detail"></div>
+      <details id="ledger">
+        <summary>Show every row behind these counts</summary>
+        <div class="controls"><label for="ledger-model">Model<select id="ledger-model"></select></label></div>
+        <div id="ledger-table"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Text and data CC BY 4.0 · Code MIT</p>
+  <p>Runs from local files. Nothing you choose is sent or stored.</p>
+  <p><a href="../index.html">Article</a> · <a href="../explore.html">Earlier experiment</a> · <a href="GUIDE.md">Guide</a></p>
+</footer>
+</body>
+</html>
