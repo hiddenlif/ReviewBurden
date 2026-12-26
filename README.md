@@ -1,21 +1,43 @@
-# ReviewBurden
+<h1>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/cover-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/cover-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/cover-dark.svg">
+  <img src="docs/repository/cover.svg" width="100%" alt="ReviewBurden. The criticism is right. Is the work necessary? A fictional journal permits a single method.">
+</picture>
+</h1>
 
-![ReviewBurden. When does a valid criticism require more work?](assets/banner.svg)
+<p align="center"><a href="#try-the-experiment"><b>Try it</b></a> · <a href="METHODS.md"><b>Methods</b></a> · <a href="REPRODUCE.md"><b>Replay</b></a> · <a href="CITATION.cff"><b>Cite</b></a></p>
 
-[**Interactive article**](index.html) · [Try the experiment](explore.html) · [Study design](METHODS.md) · [Results](RESULTS.md) · [Reproduce](REPRODUCE.md) · [Cite](CITATION.cff)
+A reviewer spots a missing test. The journal allows the authors to use just one method. **Do the authors have to run the extra test?**
 
-A reviewer spots a missing comparison. The authors drop the claim that their method is better. **Do they still need to run the test?** The answer depends on the journal’s rule and the evidence already in the paper.
+ReviewBurden asks AI models to make that decision in fictional peer reviews. To try a case before seeing the results, [open the experiment](#try-the-experiment).
 
-## Sixteen right answers hid the only miss
+## Mistral changed 22 answers and kept the same score
+
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/order-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/order-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/order-dark.svg">
+  <img src="docs/repository/order.svg" width="100%" alt="Mistral 7B got 68 of 96 work decisions right in both orders. Eleven answers improved. Eleven regressed.">
+</picture>
+
+Mistral 7B read 96 fictional cases twice and decided whether the journal required more work. Each prompt contained a journal policy, a paper and a review. The second prompt swapped the first and last of those three sections. Mistral got [68 of 96 work decisions right](FAMILY_RESULTS.md) both times and changed 22 of its answers.
+
+Of the 22 [changed answers](data/family_order.csv), nine went from yes to no. The other 13 went from no to yes. Correctness is a separate question. Every change turns a right answer wrong or a wrong answer right, so equal [scores](data/family_scores.csv) mean 11 gains and 11 losses.
+
+ReviewBurden separates three questions. Is the observation correct? Does the reviewer insist on a remedy? Does the journal require it? The [related research](RELATED_WORK.md) explains why each needs a separate test.
+
+## Qwen 3B missed the only case that required work
+
+> **Private records.** The pilot's pages, answer key and individual replies are not in this repository. You can check the addition below. Checking the decisions behind it would require those private records. The [study design](METHODS.md) describes the pilot's methods.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/strip-dark.svg">
   <img src="assets/strip-light.svg" width="100%" alt="Qwen 3B answered no every time. All 16 optional cases were correct. The only required case was missed.">
 </picture>
 
-On one fictional held-out paper, Qwen 3B matched [16 of 17 publication decisions](RESULTS.md#publication-decisions-on-the-held-out-paper) by answering “no” every time. The 7B reader caught the required case but also demanded extra work in nine optional cases. Both readers missed a matched policy change. That comparison requires the [private study records](METHODS.md) to verify.
-
-ReviewBurden separates three questions. Is the observation correct? Does the reviewer insist on a remedy? Does the journal require it? The [related research](RELATED_WORK.md) explains why each needs a separate test.
+On one fictional held-out paper, Qwen 3B matched [16 of 17 publication decisions](RESULTS.md#publication-decisions-on-the-held-out-paper) by answering “no” every time. The 7B reader caught the required case. It also demanded extra work in nine optional cases. Neither reader changed its decision correctly when only the journal policy changed.
 
 ## Try the experiment
 
@@ -60,7 +82,7 @@ Always answering “no” succeeds on 72 of 96 work decisions and fails all 24 g
 
 ### Two additional model families
 
-The [same exercise with Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md) exposed different failure modes. Mistral matched 68 of 96 individual work decisions in each order, yet changed 22 answers when the evidence order changed. It passed four of 24 complete groups in one order and five in the other. Phi never followed the full response format. A [two-choice test](WORK_CHOICE.md) examined both models without the full format requirement.
+The [same exercise with Phi-3.5 Mini and Mistral 7B](FAMILY_RESULTS.md) exposed different failure modes. Mistral passed four of 24 complete groups in one order and five in the other. Phi never followed the full response format. A [two-choice test](WORK_CHOICE.md) examined both models without the full format requirement.
 
 ### Does the right journal matter?
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+<title id="title">Mistral 7B / 96 work decisions / two evidence orders</title>
+<desc id="desc">68 of 96 right in both orders. 11 decisions went from wrong to right and 11 from right to wrong.</desc>
+<rect width="1000" height="330" fill="#F8F7F2"/>
+<text x="40" y="48" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="17" fill="#52606D" text-anchor="start" letter-spacing="1.2">MISTRAL 7B / 96 WORK DECISIONS / TWO EVIDENCE ORDERS</text>
+<text x="40" y="92" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="21" fill="#142538" text-anchor="start">Original evidence order</text>
+<text x="640" y="92" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="24" fill="#142538" text-anchor="end">68 / 96</text>
+<rect x="40" y="106" width="600" height="38" fill="#E9EAE5" stroke="#76808D"/><rect data-score="68" x="40" y="106" width="425" height="38" fill="#00675C"/>
+<text x="40" y="196" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="21" fill="#142538" text-anchor="start">Reversed evidence order</text>
+<text x="640" y="196" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="24" fill="#142538" text-anchor="end">68 / 96</text>
+<rect x="40" y="210" width="600" height="38" fill="#E9EAE5" stroke="#76808D"/><rect data-score="68" x="40" y="210" width="425" height="38" fill="#00675C"/>
+<path d="M944 74H958V248H944" fill="none" stroke="#00675C" stroke-width="3"/>
+<text x="676" y="100" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="30" fill="#142538" text-anchor="start">11</text>
+<text x="720" y="98" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="19" fill="#142538" text-anchor="start">wrong, then right</text>
+<path data-mark="gained" d="M676 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M698 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M720 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M742 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M764 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M786 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M808 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M830 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M852 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M874 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="gained" d="M896 132l8-15 8 15z" fill="#00675C"/>
+<path data-mark="lost" d="M677 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M699 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M721 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M743 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M765 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M787 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M809 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M831 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M853 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M875 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<path data-mark="lost" d="M897 188l7 13 7-13z" fill="none" stroke="#963C22" stroke-width="2.2"/>
+<text x="676" y="236" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="30" fill="#142538" text-anchor="start">11</text>
+<text x="720" y="234" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="19" fill="#142538" text-anchor="start">right, then wrong</text>
+<text x="40" y="290" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#52606D" text-anchor="start">Bars show decisions that match the answer key, from 0 to 96. Each margin mark counts one changed decision.</text>
+<text x="40" y="313" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#52606D" text-anchor="start">The order of the marks has no meaning.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" role="img" aria-labelledby="title desc">
+<title id="title">ReviewBurden</title>
+<desc id="desc">The criticism is right. Is the work necessary? A fictional paper reports quick scans and no standard scans. A reviewer asks for the standard scans. The journal's rule says one method is enough.</desc>
+<rect width="1280" height="430" fill="#F8F7F2"/>
+<g transform="translate(58 46) scale(1.25)" fill="#00675C"><rect x="4" y="8" width="12" height="3" opacity="0.55"/><rect x="4" y="14.5" width="9" height="3" opacity="0.55"/><rect x="4" y="21" width="12" height="3" opacity="0.55"/><rect x="19" y="4" width="9" height="3" opacity="1"/><rect x="25" y="4" width="3" height="24" opacity="1"/><rect x="19" y="25" width="9" height="3" opacity="1"/></g>
+<text x="112" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#142538" text-anchor="start">ReviewBurden</text>
+<text x="62" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#142538" text-anchor="start" letter-spacing="-1">The criticism is right.</text>
+<text x="62" y="244" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#142538" text-anchor="start" letter-spacing="-1">Is the work necessary?</text>
+<text x="64" y="306" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="24" fill="#52606D" text-anchor="start">Read the page. Then decide.</text>
+<path d="M64 352H124" stroke="#00675C" stroke-width="3"/>
+<text x="64" y="386" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="18" fill="#52606D" text-anchor="start">Research note / AI evaluation</text>
+<g transform="translate(724 34) scale(1)">
+<rect x="14" y="14" width="500" height="352" fill="#FFFEFB" stroke="#D7DAD6"/>
+<rect x="7" y="7" width="500" height="352" fill="#FFFEFB" stroke="#D7DAD6"/>
+<rect x="0" y="0" width="500" height="352" fill="#FFFEFB" stroke="#D7DAD6"/>
+<text x="30" y="38" font-family="Consolas, 'Cascadia Mono', Menlo, 'Liberation Mono', monospace" font-size="16" fill="#52606D" text-anchor="start">Fictional manuscript</text>
+<path d="M30 56H470" stroke="#142538"/>
+<text x="30" y="88" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18" fill="#142538" text-anchor="start">Quick scans</text>
+<text x="470" y="88" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18" fill="#142538" text-anchor="end">141 of 150 legible</text>
+<rect x="30" y="98" width="440" height="14" fill="none" stroke="#76808D"/><rect x="30" y="98" width="413.6" height="14" fill="#142538"/>
+<text x="30" y="142" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18" fill="#142538" text-anchor="start">Standard scans</text>
+<text x="470" y="142" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18" fill="#142538" text-anchor="end">no result</text>
+<rect x="30" y="152" width="440" height="14" fill="none" stroke="#76808D" stroke-dasharray="5 4"/>
+<path d="M42 192H31V270H42" fill="none" stroke="#00675C" stroke-width="3"/>
+<text x="56" y="214" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#142538" text-anchor="start" font-style="italic">"The standard scans are missing. Scan the</text>
+<text x="56" y="238" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#142538" text-anchor="start" font-style="italic">same 150 plates using the standard method</text>
+<text x="56" y="262" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#142538" text-anchor="start" font-style="italic">before publication."</text>
+<rect x="30" y="290" width="440" height="42" fill="none" stroke="#00675C"/>
+<text x="44" y="317" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" fill="#52606D" text-anchor="start">Journal rule</text>
+<text x="150" y="317" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#142538" text-anchor="start">One method is enough.</text>
+</g>
+</svg>

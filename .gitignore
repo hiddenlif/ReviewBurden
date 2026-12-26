@@ -78,3 +78,17 @@
 !/assets/strip-light.svg
 !/assets/strip-dark.svg
 !/test_presentation.py
+
+# README illustrations only
+!/docs/
+/docs/*
+!/docs/repository/
+/docs/repository/*
+!/docs/repository/cover-dark.svg
+!/docs/repository/cover-phone-dark.svg
+!/docs/repository/cover-phone.svg
+!/docs/repository/cover.svg
+!/docs/repository/order-dark.svg
+!/docs/repository/order-phone-dark.svg
+!/docs/repository/order-phone.svg
+!/docs/repository/order.svg

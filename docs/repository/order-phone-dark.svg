@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="331" viewBox="0 0 640 331" role="img" aria-label="Mistral 7B got 68 of 96 work decisions right in both orders. Eleven answers improved. Eleven regressed.">
+<title>Mistral 7B got 68 of 96 work decisions right in both orders. Eleven answers improved. Eleven regressed.</title>
+<rect x="0" y="0" width="640" height="331" rx="0" fill="#101D2C"/>
+<text x="26" y="55" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="36" fill="#F3F4F8">Mistral 7B</text>
+<path d="M26 80L614 80" stroke="#384B5D" stroke-width="1" fill="none"/>
+<text x="26" y="128" text-anchor="start" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="31" fill="#F3F4F8">First order</text>
+<text x="614" y="128" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="32" fill="#F3F4F8">68 / 96</text>
+<rect x="26" y="143" width="588" height="15" rx="0" fill="#384B5D"/>
+<rect x="26" y="143" width="416.5" height="15" rx="0" fill="#94bfbb"/>
+<text x="26" y="206" text-anchor="start" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="31" fill="#F3F4F8">Second order</text>
+<text x="614" y="206" text-anchor="end" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0" font-size="32" fill="#F3F4F8">68 / 96</text>
+<rect x="26" y="221" width="588" height="15" rx="0" fill="#384B5D"/>
+<rect x="26" y="221" width="416.5" height="15" rx="0" fill="#94bfbb"/>
+<text x="26" y="294" text-anchor="start" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="31" fill="#B2C0CF">11 corrections and 11 new errors</text>
+</svg>
